@@ -362,7 +362,14 @@
 
   /* ------------------------------ GitHub ----------------------------- */
   function loadCfg() {
-    var cfg = { owner: "MuhammadAuliaa", repo: "myPortfolio", branch: "main", path: "data/site.json", token: "" };
+    var cfg = { owner: "MuhammadAuliaa", repo: "myPortfolio_v1", branch: "main", path: "data/site.json", token: "" };
+    // On GitHub Pages the owner and repo can be read from the URL
+    var m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+    if (m) {
+      cfg.owner = m[1];
+      var seg = location.pathname.split("/")[1];
+      cfg.repo = seg && seg !== "admin" ? seg : m[1] + ".github.io";
+    }
     try { Object.assign(cfg, JSON.parse(localStorage.getItem(CFG_KEY) || "{}")); } catch (e) {}
     return cfg;
   }
@@ -431,8 +438,12 @@
     var btn = $("#btn-save");
     var json = serialize(state.data);
     if (!state.local) {
-      setStatus("Can't save: run `python3 server.py` in the project folder and open http://localhost:8000/admin/ (see the status note above).", "err");
-      return;
+      if (!loadCfg().token) {
+        state.section = "github"; renderNav(); renderPanel();
+        setStatus("To save from the live site, add a GitHub token below first (one-time setup).", "err");
+        return;
+      }
+      return saveToGitHub(btn, json);
     }
     btn.disabled = true; setStatus("Saving…");
     localApi("save", json).then(function () {
@@ -459,7 +470,7 @@
     var box = el("div");
     box.appendChild(el("div", { class: "notice" }, [
       el("strong", { text: "Optional: only needed for the live site" }),
-      el("p", { text: state.local ? "You're running server.py, so Save already writes to your local files and you can skip this page. Set it up later when you want to publish edits from the live site." : "Not connected to server.py, so Save goes to GitHub." }),
+      el("p", { text: state.local ? "You're running server.py, so Save already writes to your local files and you can skip this page." : "You're on the hosted site, so Save commits to GitHub and needs this one-time setup." }),
       el("p", { text: "This site is static, so there is no server to store your edits. “Save to GitHub” commits data/site.json to your repository, and GitHub Pages then republishes the site. You need a personal access token for that." }),
       el("ol", {}, [
         el("li", { text: "On GitHub open Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token." }),
@@ -495,7 +506,7 @@
   function renderNav() {
     var nav = $("#nav"); nav.textContent = "";
     SECTIONS.forEach(function (s) {
-      if (s.special && location.hash !== "#github") return; // GitHub publishing is hidden for now
+      if (s.special && state.local && location.hash !== "#github") return; // only needed on the hosted site
       nav.appendChild(el("button", {
         type: "button", text: s.title, "aria-current": String(s.id === state.section),
         onclick: function () { state.section = s.id; state.open = {}; location.hash = s.id; renderNav(); renderPanel(); panel.focus(); }
@@ -548,8 +559,8 @@
   fetch("../api/ping").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     .then(function (ping) {
       state.local = !!(ping && ping.ok);
-      $("#btn-save").textContent = "Save";
-      if (!state.local) setStatus("Not connected to the local server. Run python3 server.py, then open http://localhost:8000/admin/", "err");
+      $("#btn-save").textContent = state.local ? "Save" : "Save to GitHub";
+      if (!state.local) setStatus("Hosted mode: Save commits data/site.json to GitHub. Add your token under “GitHub setup” once.", "dirty");
       return fetch(DATA_URL + "?t=" + Date.now());
     }).then(function (r) {
     if (!r.ok) throw new Error("Could not load " + DATA_URL + " (" + r.status + ").");
