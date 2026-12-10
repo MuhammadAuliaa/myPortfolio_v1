@@ -19,7 +19,7 @@
         { kind: "object", path: ["profile"], cols: true, fields: [
           { key: "name", label: "Full name" },
           { key: "initials", label: "Initials", help: "Shown when the avatar image is missing." },
-          { key: "avatar", label: "Avatar image", type: "image", wide: true },
+          { key: "avatar", label: "Avatar image", type: "image", cropAspect: 1, wide: true },
           { key: "headline", label: "Home headline", wide: true },
           { key: "intro", label: "Home intro", type: "textarea", wide: true },
           { key: "location", label: "Location" },
@@ -144,7 +144,7 @@
       blocks: [
         { kind: "object", title: "About page", path: ["pages", "about"], fields: [
           { key: "title", label: "Heading" },
-          { key: "photo", label: "Photo", type: "image" },
+          { key: "photo", label: "Photo", type: "image", cropAspect: 5 / 6 },
           { key: "paragraphs", label: "Paragraphs", type: "lines", help: "One paragraph per line." }
         ] },
         { kind: "object", title: "Writing page", path: ["pages", "writing"], fields: [
@@ -269,8 +269,14 @@
     file.addEventListener("change", function () {
       var f0 = file.files[0]; file.value = "";
       if (!f0) return;
-      up.disabled = true; up.textContent = "Uploading…";
-      uploadImage(f0).then(function (path) {
+      var cropped = f.cropAspect ? cropImage(f0, f.cropAspect) : Promise.resolve(f0);
+      up.disabled = true; up.textContent = f.cropAspect ? "Preparing…" : "Uploading…";
+      cropped.then(function (image) {
+        if (!image) return null;
+        up.textContent = "Uploading…";
+        return uploadImage(image);
+      }).then(function (path) {
+        if (!path) return;
         obj[f.key] = path; text.value = path; sync(); onChange();
         setStatus("Image uploaded to " + path + ". It goes live once GitHub Pages rebuilds.", "ok");
       }).catch(function (e) { setStatus(e.message, "err"); })
@@ -280,6 +286,123 @@
     sync();
     if (f.help) wrap.appendChild(el("span", { class: "help", text: f.help }));
     return wrap;
+  }
+
+  function cropImage(file, aspect) {
+    if (!/^image\//.test(file.type)) return Promise.reject(new Error("Please choose an image file."));
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var image = new Image();
+      image.onload = function () {
+        URL.revokeObjectURL(url);
+        showCropDialog(image, aspect).then(function (blob) {
+          if (!blob) return resolve(null);
+          resolve(new File([blob], file.name.replace(/\.[^.]+$/, "") + "-cropped.jpg", { type: "image/jpeg" }));
+        }).catch(reject);
+      };
+      image.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error("Could not open this image."));
+      };
+      image.src = url;
+    });
+  }
+
+  function showCropDialog(image, aspect) {
+    return new Promise(function (resolve, reject) {
+      var stageWidth = 720, stageHeight = stageWidth / aspect;
+      var scale = Math.max(stageWidth / image.naturalWidth, stageHeight / image.naturalHeight);
+      var zoom = 1, offsetX = (stageWidth - image.naturalWidth * scale) / 2;
+      var offsetY = (stageHeight - image.naturalHeight * scale) / 2;
+      var dialog = el("dialog", { class: "crop-dialog", "aria-labelledby": "crop-title" });
+      var canvas = el("canvas", { class: "crop-canvas", width: stageWidth, height: stageHeight });
+      var ctx = canvas.getContext("2d");
+      var zoomInput = el("input", { type: "range", min: "1", max: "3", step: "0.01", value: "1", "aria-label": "Zoom crop" });
+      var zoomValue = el("span", { class: "crop-zoom-value", text: "1×" });
+      var settled = false;
+      var dragging = false, pointerX = 0, pointerY = 0;
+
+      function clampOffsets() {
+        var width = image.naturalWidth * scale, height = image.naturalHeight * scale;
+        offsetX = Math.min(0, Math.max(stageWidth - width, offsetX));
+        offsetY = Math.min(0, Math.max(stageHeight - height, offsetY));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, stageWidth, stageHeight);
+        ctx.drawImage(image, offsetX, offsetY, image.naturalWidth * scale, image.naturalHeight * scale);
+      }
+      function finish(blob) {
+        if (settled) return;
+        settled = true;
+        dialog.close();
+        dialog.remove();
+        resolve(blob);
+      }
+      function fail(error) {
+        if (settled) return;
+        settled = true;
+        dialog.close();
+        dialog.remove();
+        reject(error);
+      }
+      function updateZoom() {
+        var centerX = (stageWidth / 2 - offsetX) / scale;
+        var centerY = (stageHeight / 2 - offsetY) / scale;
+        zoom = Number(zoomInput.value);
+        scale = Math.max(stageWidth / image.naturalWidth, stageHeight / image.naturalHeight) * zoom;
+        offsetX = stageWidth / 2 - centerX * scale;
+        offsetY = stageHeight / 2 - centerY * scale;
+        clampOffsets();
+        zoomValue.textContent = zoom.toFixed(1).replace(/\.0$/, "") + "×";
+        draw();
+      }
+
+      zoomInput.addEventListener("input", updateZoom);
+      canvas.addEventListener("pointerdown", function (event) {
+        dragging = true; pointerX = event.clientX; pointerY = event.clientY;
+        canvas.setPointerCapture(event.pointerId);
+      });
+      canvas.addEventListener("pointermove", function (event) {
+        if (!dragging) return;
+        var rect = canvas.getBoundingClientRect();
+        offsetX += (event.clientX - pointerX) * stageWidth / rect.width;
+        offsetY += (event.clientY - pointerY) * stageHeight / rect.height;
+        pointerX = event.clientX; pointerY = event.clientY;
+        clampOffsets(); draw();
+      });
+      canvas.addEventListener("pointerup", function () { dragging = false; });
+      canvas.addEventListener("pointercancel", function () { dragging = false; });
+
+      dialog.appendChild(el("h2", { id: "crop-title", text: "Crop photo" }));
+      dialog.appendChild(el("p", { class: "crop-help", text: "Drag the photo to adjust the frame, then zoom in if needed." }));
+      dialog.appendChild(canvas);
+      dialog.appendChild(el("label", { class: "crop-zoom" }, [
+        el("span", { text: "Zoom" }), zoomInput, zoomValue
+      ]));
+      dialog.appendChild(el("div", { class: "crop-actions" }, [
+        el("button", { class: "abtn", type: "button", text: "Cancel", onclick: function () { finish(null); } }),
+        el("button", { class: "abtn abtn-primary", type: "button", text: "Use crop", onclick: function () {
+          var output = document.createElement("canvas");
+          output.width = 1200;
+          output.height = Math.round(output.width / aspect);
+          try {
+            output.getContext("2d").drawImage(
+              image,
+              -offsetX / scale, -offsetY / scale, stageWidth / scale, stageHeight / scale,
+              0, 0, output.width, output.height
+            );
+            output.toBlob(function (blob) {
+              if (blob) finish(blob);
+              else fail(new Error("Could not create the cropped image."));
+            }, "image/jpeg", 0.92);
+          } catch (error) { fail(error); }
+        } })
+      ]));
+      dialog.addEventListener("cancel", function (event) { event.preventDefault(); finish(null); });
+      document.body.appendChild(dialog);
+      dialog.showModal();
+      draw();
+    });
   }
 
   /* ------------------------------ blocks ----------------------------- */
