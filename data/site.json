@@ -439,6 +439,13 @@
       "icon": "TB",
       "url": "https://public.tableau.com/app/profile/muhammad.aulia3746/vizzes",
       "summary": "An Adidas sales dashboard published on Tableau Public."
+    },
+    {
+      "title": "Digital Wallet Transaction Analytics Pipeline",
+      "category": "DE",
+      "icon": "DEP",
+      "url": "https://github.com/MuhammadAuliaa/etl-ewallet",
+      "summary": "An end-to-end data engineering project focused on extracting, transforming, and modeling digital wallet transaction data to support financial analytics and business insights."
     }
   ]
 }
