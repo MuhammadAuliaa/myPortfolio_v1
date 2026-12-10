@@ -124,7 +124,8 @@
         "**AWS:** securely managing and storing data with scalability and integration.",
         "**Airflow:** automating and monitoring ETL pipelines to keep data up to date.",
         "**Metabase:** improving WMS table structures and building dashboards for analysis."
-      ]
+      ],
+      "logoImage": "assets/img/uploads/1796897729194-logo-waizly-baru-e1750739097419.png"
     },
     {
       "company": "PT BNI Sekuritas",
@@ -142,7 +143,8 @@
         "Built a technical analysis system focused on volume spikes.",
         "Forecasted stock data using deep learning.",
         "Created a Looker Studio dashboard of the top 10 stock spikes in the IDX Composite."
-      ]
+      ],
+      "logoImage": "assets/img/uploads/1796897740872-bank-negara-indonesia-logo-2004-.svg.webp"
     },
     {
       "company": "PT Kimia Farma",
@@ -159,7 +161,8 @@
         "Studied DBMS and RDBMS concepts using SQL, and applied big data concepts to business.",
         "Learned data pipelines and predicting measure values.",
         "Built an interactive dashboard of Indonesian pharmaceutical data in Google Data Studio."
-      ]
+      ],
+      "logoImage": "assets/img/uploads/1796897752531-logo-kimia-farma.png"
     },
     {
       "company": "PT Carijamu",
@@ -176,7 +179,8 @@
         "Built a system for database access and CRUD operations tailored to application needs.",
         "Created ETL processes to improve system access on the Carijamu platform.",
         "Managed database structure, optimized performance, and resolved maintenance issues."
-      ]
+      ],
+      "logoImage": "assets/img/uploads/1796897762957-images.jpeg"
     }
   ],
   "education": [
