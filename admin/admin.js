@@ -104,19 +104,20 @@
       ]
     },
     {
-      id: "articles", title: "Writing", lead: "Articles. The 3 newest show on the home page; the 2 newest are featured on the Writing page.",
+      id: "articles", title: "Writing", lead: "Articles and videos. The 3 newest articles show on the home page; the 3 newest writing items are featured on the Writing page.",
       blocks: [
-        { kind: "list", path: ["articles"], cols: true, blank: { title: "", slug: "", date: "", url: "", summary: "", image: "", body: "" },
-          itemTitle: function (a) { return a.title || "New article"; }, itemSub: function (a) { return a.date; },
+        { kind: "list", path: ["articles"], cols: true, blank: { type: "article", title: "", slug: "", date: "", url: "", summary: "", image: "", body: "" },
+          itemTitle: function (a) { return a.title || (a.type === "video" ? "New video" : "New article"); }, itemSub: function (a) { return a.date; },
           fields: [
+            { key: "type", label: "Content type", type: "select", options: [["article", "Article"], ["video", "Video"]] },
             { key: "title", label: "Title", wide: true },
-            { key: "slug", label: "URL slug", help: "Link becomes post.html?p=<slug>. Leave empty to generate it from the title." },
+            { key: "slug", label: "URL slug", help: "Articles link to post.html?p=<slug>. Leave empty to generate it from the title." },
             { key: "date", label: "Date", type: "date" },
-            { key: "image", label: "Cover image", type: "image", wide: true, help: "Used for featured articles on the Writing page." },
+            { key: "image", label: "Cover image / video thumbnail", type: "image", wide: true, help: "Shown on featured cards on the Writing page." },
             { key: "summary", label: "Summary", type: "textarea", wide: true, help: "Shown in the lists." },
             { key: "body", label: "Article body", type: "textarea", rows: 18, mono: true, wide: true,
-              help: "Markdown: ## heading, **bold**, *italic*, [link](url), - list, 1. list, > quote, ``` code ```, ![alt](image-url \"caption\")." },
-            { key: "url", label: "Original article URL (optional)", type: "url", wide: true, help: "Adds a “Read the original” button at the end of the post." }
+              help: "Leave empty for videos. Markdown: ## heading, **bold**, *italic*, [link](url), - list, 1. list, > quote, ``` code ```, ![alt](image-url \"caption\")." },
+            { key: "url", label: "External URL", type: "url", wide: true, help: "Videos link here; articles may use this for an original source." }
           ] }
       ]
     },

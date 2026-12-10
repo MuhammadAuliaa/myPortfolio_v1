@@ -91,7 +91,26 @@
     }
   }
 
-  function viewPost(label, href) { return '<a class="view" href="' + esc(href) + '">' + esc(label) + " " + CHEVRON + "</a>"; }
+  function isVideo(item) { return item.type === "video"; }
+  function contentUrl(item) {
+    if (!isVideo(item)) return postUrl(item);
+    return /^https?:\/\//i.test(String(item.url || "").trim()) ? safeUrl(item.url) : "";
+  }
+  function contentTarget(item) { return isVideo(item) ? ' target="_blank" rel="noopener noreferrer"' : ""; }
+  function contentTitle(item) {
+    var title = esc(item.title), url = contentUrl(item);
+    return "<h2>" + (url ? '<a href="' + esc(url) + '"' + contentTarget(item) + ">" + title + "</a>" : title) + "</h2>";
+  }
+  function viewPost(label, href, external) {
+    return '<a class="view" href="' + esc(href) + '"' + (external ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" +
+      esc(label) + " " + CHEVRON + "</a>";
+  }
+  function contentView(item) {
+    var url = contentUrl(item);
+    return url
+      ? viewPost(isVideo(item) ? "Watch video" : "View post", url, isVideo(item))
+      : '<span class="view view-unavailable">Add a video URL in Admin</span>';
+  }
 
   function slugify(t) { return String(t || "").toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60); }
   function slugOf(a) { return a.slug || slugify(a.title); }
@@ -165,7 +184,7 @@
           '</span><span class="photo-caption">' + esc(p.caption) + "</span></span></span></button>";
       }).join(""));
 
-      set("#latest", arr(d.articles).slice().sort(byDateDesc).slice(0, 3).map(function (a) {
+      set("#latest", arr(d.articles).filter(function (a) { return !isVideo(a); }).slice().sort(byDateDesc).slice(0, 3).map(function (a) {
         return '<article class="entry"><time datetime="' + esc(a.date) + '">' + esc(fmtDate(a.date)) + "</time>" +
           '<h3><a href="' + esc(postUrl(a)) + '">' + esc(a.title) + "</a></h3>" +
           "<p>" + esc(a.summary) + "</p>" + viewPost("View post", postUrl(a)) + "</article>";
@@ -188,7 +207,7 @@
 
     post: function (d) {
       var slug = new URLSearchParams(location.search).get("p");
-      var a = arr(d.articles).filter(function (x) { return slugOf(x) === slug; })[0];
+      var a = arr(d.articles).filter(function (x) { return !isVideo(x) && slugOf(x) === slug; })[0];
       var box = $("#post");
       if (!a) {
         document.title = "Post not found — " + d.profile.name;
@@ -207,20 +226,45 @@
       var p = d.pages.writing;
       set("#page-title", esc(p.title));
       set("#page-intro", esc(p.intro));
-      var list = arr(d.articles).slice().sort(byDateDesc);
-      set("#featured", list.slice(0, 2).map(function (a) {
-        return '<article class="post-card fade"><div class="post-thumb">' +
-          (a.image ? '<img src="' + esc(safeUrl(a.image)) + '" alt="" loading="lazy" onerror="this.remove()">' : "") + "</div>" +
-          '<h2><a href="' + esc(postUrl(a)) + '">' + esc(a.title) + "</a></h2>" +
-          '<time datetime="' + esc(a.date) + '">' + esc(fmtDate(a.date)) + "</time>" + viewPost("View post", postUrl(a)) + "</article>";
+      var filters = [["all", "All"], ["article", "Articles"], ["video", "Videos"]];
+      var selected = new URLSearchParams(location.search).get("type");
+      if (filters.slice(1).every(function (f) { return f[0] !== selected; })) selected = "all";
+      set("#writing-filters", filters.map(function (f) {
+        var href = f[0] === "all" ? "writing.html" : "writing.html?type=" + encodeURIComponent(f[0]);
+        return '<a class="writing-filter' + (f[0] === selected ? " active" : "") + '" href="' + href + '"' +
+          (f[0] === selected ? ' aria-current="page"' : "") + ">" + esc(f[1]) + "</a>";
       }).join(""));
-      var rest = list.slice(2);
+
+      var list = arr(d.articles).filter(function (a) {
+        return selected === "all" || (selected === "video" ? isVideo(a) : !isVideo(a));
+      }).slice().sort(byDateDesc);
+      var featured = list.slice(0, 3);
+      set("#featured", featured.map(function (a) {
+        var video = isVideo(a);
+        var thumb = a.image
+          ? '<img src="' + esc(safeUrl(a.image)) + '" alt="" loading="lazy" onerror="this.remove()">'
+          : '<span class="post-thumb-empty">' + (video ? "Video" : "Article") + "</span>";
+        return '<article class="post-card fade' + (video ? " video-card" : "") + '" data-type="' +
+          (video ? "video" : "article") + '"><div class="post-thumb">' + thumb +
+          (video ? '<span class="video-play" aria-hidden="true"></span>' : "") + "</div>" +
+          contentTitle(a) +
+          '<time datetime="' + esc(a.date) + '">' + esc(fmtDate(a.date)) + "</time>" +
+          contentView(a) + "</article>";
+      }).join(""));
+      var rest = list.slice(3);
       set("#post-list", rest.map(function (a) {
-        return '<article class="post-row fade"><time datetime="' + esc(a.date) + '">' + esc(fmtDate(a.date)) + "</time><div>" +
-          '<h2><a href="' + esc(postUrl(a)) + '">' + esc(a.title) + "</a></h2>" +
-          "<p>" + esc(a.summary) + "</p>" + viewPost("View post", postUrl(a)) + "</div></article>";
+        var video = isVideo(a);
+        return '<article class="post-row fade' + (video ? " video-row" : "") + '"><time datetime="' + esc(a.date) + '">' +
+          esc(fmtDate(a.date)) + "</time><div>" + contentTitle(a) +
+          "<p>" + esc(a.summary) + "</p>" + contentView(a) + "</div></article>";
       }).join(""));
-      var pl = $("#post-list"); if (pl) pl.hidden = !rest.length;
+      var featuredEl = $("#featured"), pl = $("#post-list"), empty = $("#writing-empty");
+      if (featuredEl) featuredEl.hidden = !featured.length;
+      if (pl) pl.hidden = !rest.length;
+      if (empty) {
+        empty.textContent = list.length ? "" : (selected === "video" ? "No videos yet. Add a video in Admin > Writing." : "No writing to show yet.");
+        empty.hidden = !!list.length;
+      }
     },
 
     about: function (d) {
