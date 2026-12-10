@@ -31,10 +31,10 @@
       "title": "Hey, Aulia here! A little more about me.",
       "photo": "assets/img/uploads/1796892822794-img-2193-2-cropped.jpg",
       "paragraphs": [
-        "I'm a fresh graduate in Informatics from Universitas Teknologi Yogyakarta, now based in Jakarta. I got into data because I like turning messy numbers into something people can act on.",
-        "My work covers data engineering and analysis: ETL with Pentaho, PostgreSQL, Airflow and AWS, and dashboards in Metabase, Looker Studio, Tableau and Power BI. On the side I explore machine learning, deep learning and computer vision with Python and TensorFlow.",
-        "I also create content on data science, data analytics and machine learning, sharing what I learn on YouTube and Instagram.",
-        "My goal is to keep deepening my understanding of information technology while contributing value to the big data field."
+        "I’m a Data Engineer & Data Analyst based in Jakarta, passionate about transforming complex and raw data into meaningful insights and actionable solutions that drive business value.",
+        "My expertise spans data engineering and analytics, including building and maintaining ETL pipelines using Pentaho, PostgreSQL, Apache Airflow, and AWS, as well as developing interactive dashboards and data visualizations with Metabase, Looker Studio, Tableau, and Power BI. I focus on building reliable data workflows, optimizing data processes, and enabling data-driven decision-making.",
+        "Beyond my professional work, I actively explore machine learning, deep learning, and computer vision using Python and TensorFlow. I also create educational content on data science, data analytics, and machine learning through YouTube and Instagram, sharing knowledge and insights with the broader data community.",
+        "I’m committed to continuously evolving as a data professional, exploring emerging technologies, and delivering impactful data solutions that bridge the gap between technical complexity and business needs."
       ]
     },
     "writing": {
