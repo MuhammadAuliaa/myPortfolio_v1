@@ -322,6 +322,16 @@
       "summary": "",
       "image": "https://i.ytimg.com/vi/B_ugJIBhXfc/hqdefault.jpg",
       "body": ""
+    },
+    {
+      "type": "video",
+      "title": "Extract Transform Load (ETL) dengan Airflow & MySQL",
+      "slug": "",
+      "date": "2026-12-10",
+      "url": "https://youtu.be/73ShlvRyf5c?si=5cRRW7lITFgMlL4l",
+      "summary": "",
+      "image": "https://i.ytimg.com/vi/73ShlvRyf5c/hqdefault.jpg",
+      "body": ""
     }
   ],
   "categories": [
