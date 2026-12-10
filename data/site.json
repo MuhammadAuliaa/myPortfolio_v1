@@ -52,9 +52,10 @@
   },
   "strip": [
     {
-      "image": "assets/img/uploads/1796894053984-merbabuview.jpg",
+      "image": "assets/img/uploads/1796896248296-merbabuteam.jpg",
       "label": "merbabu",
-      "caption": ""
+      "caption": "",
+      "filename": "merbabuteam.JPG"
     },
     {
       "image": "assets/img/uploads/1796894301664-microsoftbrief.jpg",
