@@ -336,6 +336,10 @@
     {
       "id": "cv",
       "label": "Computer Vision"
+    },
+    {
+      "id": "DE",
+      "label": "Data Engineer"
     }
   ],
   "projects": [
