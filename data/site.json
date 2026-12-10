@@ -164,6 +164,18 @@
         "Created ETL processes to improve system access on the Carijamu platform.",
         "Managed database structure, optimized performance, and resolved maintenance issues."
       ]
+    },
+    {
+      "company": "PT Nawatech",
+      "location": "Tangerang Selatan",
+      "role": "Data Engineer",
+      "type": "Full time",
+      "start": "",
+      "end": "",
+      "current": true,
+      "duration": "",
+      "logo": "",
+      "bullets": []
     }
   ],
   "education": [
