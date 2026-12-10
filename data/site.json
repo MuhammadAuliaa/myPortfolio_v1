@@ -178,19 +178,8 @@
       "current": true,
       "duration": "",
       "logo": "",
-      "bullets": []
-    },
-    {
-      "company": "",
-      "location": "",
-      "role": "",
-      "type": "",
-      "start": "",
-      "end": "",
-      "current": false,
-      "duration": "",
-      "logo": "",
-      "bullets": []
+      "bullets": [],
+      "logoImage": "assets/img/uploads/1796896936796-nawatech-logo.jpeg"
     }
   ],
   "education": [
