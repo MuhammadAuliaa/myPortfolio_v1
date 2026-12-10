@@ -58,8 +58,16 @@
       p.addEventListener("click", function () {
         if (moved) { moved = false; return; }
         var on = p.getAttribute("aria-pressed") === "true";
-        photos.forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
-        p.setAttribute("aria-pressed", String(!on));
+        photos.forEach(function (o) {
+          o.setAttribute("aria-pressed", "false");
+          o.setAttribute("aria-label", "Show photo details: " + o.dataset.fileName +
+            (o.dataset.photoCaption ? ". " + o.dataset.photoCaption : ""));
+        });
+        if (!on) {
+          p.setAttribute("aria-pressed", "true");
+          p.setAttribute("aria-label", "Hide photo details: " + p.dataset.fileName +
+            (p.dataset.photoCaption ? ". " + p.dataset.photoCaption : ""));
+        }
       });
     });
   }

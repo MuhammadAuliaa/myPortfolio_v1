@@ -57,6 +57,20 @@
     el.appendChild(img);
   }
 
+  function imageFileName(path) {
+    var name = String(path || "").split(/[?#]/)[0].split("/").pop() || "";
+    try { name = decodeURIComponent(name); } catch (e) {}
+    return name.replace(/^\d{10,}-/, "");
+  }
+
+  function companyLogo(job) {
+    var initials = job.logo || String(job.company || "").slice(0, 2).toUpperCase();
+    var image = job.logoImage
+      ? '<img src="' + esc(safeUrl(job.logoImage)) + '" alt="" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">'
+      : "";
+    return '<span class="logo" aria-hidden="true"><span class="logo-text">' + esc(initials) + "</span>" + image + "</span>";
+  }
+
   function renderCommon(d, page) {
     var names = document.querySelectorAll("[data-name]");
     [].forEach.call(names, function (n) { n.textContent = d.profile.name; });
@@ -138,10 +152,17 @@
       }).join(""));
 
       set("#strip", arr(d.strip).map(function (p) {
-        return '<button class="photo" type="button" aria-pressed="false" aria-label="Show caption: ' + esc(p.caption) + '">' +
-          '<img src="' + esc(safeUrl(p.image)) + '" alt="" draggable="false" onerror="this.remove()">' +
-          '<span class="placeholder">' + esc(p.label) + "</span>" +
-          '<span class="caption"><b>' + esc(p.label) + "</b><span>" + esc(p.caption) + "</span></span></button>";
+        var filename = p.filename || imageFileName(p.image) || p.label || "Photo";
+        var detailsLabel = filename + (p.caption ? ". " + p.caption : "");
+        var image = p.image
+          ? '<img src="' + esc(safeUrl(p.image)) + '" alt="" draggable="false" onerror="this.hidden=true;this.nextElementSibling.hidden=false">'
+          : "";
+        return '<button class="photo" type="button" aria-pressed="false" aria-label="Show photo details: ' + esc(detailsLabel) +
+          '" data-file-name="' + esc(filename) + '" data-photo-caption="' + esc(p.caption) + '">' +
+          '<span class="photo-inner"><span class="photo-face photo-front" aria-hidden="true">' + image +
+          '<span class="placeholder"' + (p.image ? " hidden" : "") + ">" + esc(p.label || filename) + "</span></span>" +
+          '<span class="photo-face photo-back" aria-hidden="true"><span class="photo-filename">' + esc(filename) +
+          '</span><span class="photo-caption">' + esc(p.caption) + "</span></span></span></button>";
       }).join(""));
 
       set("#latest", arr(d.articles).slice().sort(byDateDesc).slice(0, 3).map(function (a) {
@@ -156,7 +177,7 @@
       var current = arr(d.work).filter(function (j) { return j.current; });
       var linkedin = social(d, "linkedin");
       var body = current.length ? '<ul class="work">' + current.map(function (j) {
-        return '<li><span class="logo" aria-hidden="true">' + esc(j.logo || j.company.slice(0, 2).toUpperCase()) + "</span><dl>" +
+        return "<li>" + companyLogo(j) + "<dl>" +
           '<dt>Company</dt><dd class="company">' + esc(j.company) + "</dd>" +
           '<dt>Role</dt><dd class="role">' + esc(j.role) + "</dd>" +
           '<dt>Date</dt><dd class="date">' + esc(period(j, " — ")) + "</dd></dl></li>";
@@ -256,7 +277,8 @@
       set("#work-timeline", arr(d.work).map(function (j) {
         var place = [j.company, j.location].filter(Boolean).join(", ");
         var meta = [j.role, j.type, j.duration].filter(Boolean).join(" · ");
-        return '<article class="job fade"><div class="job-head"><h3>' + esc(place) + "</h3><span class=\"date\">" + esc(period(j)) + "</span></div>" +
+        return '<article class="job fade"><div class="job-head"><div class="job-company">' + companyLogo(j) + "<h3>" + esc(place) +
+          '</h3></div><span class="date">' + esc(period(j)) + "</span></div>" +
           '<p class="role">' + esc(meta) + "</p>" +
           (arr(j.bullets).length ? "<ul>" + arr(j.bullets).map(function (b) { return "<li>" + rich(b) + "</li>"; }).join("") + "</ul>" : "") + "</article>";
       }).join(""));

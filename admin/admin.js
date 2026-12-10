@@ -37,12 +37,12 @@
     {
       id: "home", title: "Home photos", lead: "The tilted photo cards under the home-page intro. Drag-scroll on the site.",
       blocks: [
-        { kind: "list", path: ["strip"], blank: { image: "", label: "", caption: "" },
+        { kind: "list", path: ["strip"], blank: { image: "", filename: "", label: "", caption: "" },
           itemTitle: function (p) { return p.label || "Untitled photo"; }, itemSub: function (p) { return p.caption; },
           fields: [
-            { key: "image", label: "Image", type: "image", wide: true },
-            { key: "label", label: "Placeholder label", help: "Shown if the image can't load." },
-            { key: "caption", label: "Caption (shown on hover)" }
+            { key: "image", label: "Image", type: "image", filenameKey: "filename", wide: true, help: "The original file name appears on the back of the card." },
+            { key: "label", label: "Fallback label", help: "Shown only if the image can't load." },
+            { key: "caption", label: "Caption (shown on the back)" }
           ] }
       ]
     },
@@ -50,7 +50,7 @@
       id: "work", title: "Work", lead: "Work experience. Jobs ticked “Current job” appear in the Work card on the home page.",
       blocks: [
         { kind: "list", path: ["work"], cols: true,
-          blank: { company: "", location: "", role: "", type: "", start: "", end: "", current: false, duration: "", logo: "", bullets: [] },
+          blank: { company: "", location: "", role: "", type: "", start: "", end: "", current: false, duration: "", logo: "", logoImage: "", bullets: [] },
           itemTitle: function (j) { return (j.role || "New role") + (j.company ? " · " + j.company : ""); },
           itemSub: function (j) { return j.current ? "" : j.end || ""; },
           itemBadge: function (j) { return j.current ? "Current" : ""; },
@@ -63,7 +63,8 @@
             { key: "end", label: "End", type: "month", help: "Ignored when “Current job” is ticked." },
             { key: "current", label: "Current job (show on home page)", type: "checkbox" },
             { key: "duration", label: "Duration label", help: "e.g. 6 months" },
-            { key: "logo", label: "Logo initials", help: "2 letters shown in the home Work card." },
+            { key: "logo", label: "Logo initials", help: "Fallback shown when a company logo image isn't set or can't load." },
+            { key: "logoImage", label: "Company logo image", type: "image" },
             { key: "bullets", label: "Highlights", type: "lines", wide: true, help: "One per line. Use **bold** for emphasis." }
           ] }
       ]
@@ -256,6 +257,11 @@
   }
 
   function resolveImg(p) { return /^(https?:|data:|\/)/.test(p) ? p : "../" + p; }
+  function imageFileName(path) {
+    var name = String(path || "").split(/[?#]/)[0].split("/").pop() || "";
+    try { name = decodeURIComponent(name); } catch (e) {}
+    return name.replace(/^\d{10,}-/, "");
+  }
 
   function imageField(obj, f, onChange, wrap) {
     var thumb = el("img", { class: "thumb", alt: "" });
@@ -263,7 +269,11 @@
     thumb.addEventListener("error", function () { thumb.hidden = true; });
     var text = el("input", { type: "text", placeholder: "assets/img/… or https://…" });
     text.value = obj[f.key] || "";
-    text.addEventListener("input", function () { obj[f.key] = text.value; sync(); onChange(); });
+    text.addEventListener("input", function () {
+      obj[f.key] = text.value;
+      if (f.filenameKey) obj[f.filenameKey] = imageFileName(text.value);
+      sync(); onChange();
+    });
     var file = el("input", { type: "file", accept: "image/*", hidden: true });
     var up = el("button", { class: "abtn abtn-sm", type: "button", text: "Upload", onclick: function () { file.click(); } });
     file.addEventListener("change", function () {
@@ -277,7 +287,9 @@
         return uploadImage(image);
       }).then(function (path) {
         if (!path) return;
-        obj[f.key] = path; text.value = path; sync(); onChange();
+        obj[f.key] = path; text.value = path;
+        if (f.filenameKey) obj[f.filenameKey] = f0.name;
+        sync(); onChange();
         setStatus("Image uploaded to " + path + ". It goes live once GitHub Pages rebuilds.", "ok");
       }).catch(function (e) { setStatus(e.message, "err"); })
         .then(function () { up.disabled = false; up.textContent = "Upload"; });
