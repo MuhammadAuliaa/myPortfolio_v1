@@ -29,7 +29,7 @@
   "pages": {
     "about": {
       "title": "Hey, Aulia here! A little more about me.",
-      "photo": "assets/img/me/MuhammadAulia.jpg",
+      "photo": "assets/img/uploads/1796890667693-img-2193-2.jpg",
       "paragraphs": [
         "I'm a fresh graduate in Informatics from Universitas Teknologi Yogyakarta, now based in Jakarta. I got into data because I like turning messy numbers into something people can act on.",
         "My work covers data engineering and analysis: ETL with Pentaho, PostgreSQL, Airflow and AWS, and dashboards in Metabase, Looker Studio, Tableau and Power BI. On the side I explore machine learning, deep learning and computer vision with Python and TensorFlow.",
