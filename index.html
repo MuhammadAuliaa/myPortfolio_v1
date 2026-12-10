@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muhammad Aulia</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      var root = document.documentElement;
+      root.classList.toggle("dark", dark);
+      root.classList.add("js");
+    })();
+  </script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="home-link is-hidden" id="home-link" href="index.html" aria-label="Home"></a>
+      <nav class="nav pill" aria-label="Main">
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="writing.html">Writing</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="experience.html">Experience</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle pill" id="theme-toggle" type="button" aria-label="Toggle theme">
+        <svg class="sun" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path fill="none" d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.1A8 8 0 0 1 9.9 4a8 8 0 1 0 10.1 10.1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container">
+      <a class="avatar fade" id="hero-avatar" href="index.html" aria-label="Home"></a>
+      <h1 class="fade" data-bind="profile.headline"></h1>
+      <p class="hero-lead fade" data-bind="profile.intro"></p>
+      <div class="socials fade" id="socials"></div>
+    </section>
+
+    <div class="strip fade" id="strip" aria-label="Featured work"></div>
+
+    <div class="container columns">
+      <section aria-labelledby="latest-title">
+        <h2 class="section-title" id="latest-title">Latest</h2>
+        <div class="entries" id="latest"></div>
+        <p class="all-link"><a class="view" href="writing.html">All writing <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></a></p>
+      </section>
+
+      <div class="aside">
+        <form class="card" id="contact-form" method="post" enctype="text/plain">
+          <h2 class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+            Get in touch
+          </h2>
+          <p class="note">Have a data project, a question, or just want to chat about machine learning? Leave your email and I'll get back to you.</p>
+          <div class="form-row">
+            <label class="sr-only" for="email">Email address</label>
+            <input class="input" id="email" name="email" type="email" placeholder="Email address" required>
+            <button class="btn" type="submit">Send</button>
+          </div>
+        </form>
+
+        <section class="card" id="work-card" aria-label="Work"></section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer container">
+    <div class="footer-inner">
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="about.html">About</a>
+        <a href="writing.html">Writing</a>
+        <a href="projects.html">Projects</a>
+        <a href="experience.html">Experience</a>
+      </nav>
+      <p class="copy">© <span id="year"></span> <span data-name></span>.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

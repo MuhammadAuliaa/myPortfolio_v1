@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>Admin — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark", dark);
+    })();
+  </script>
+</head>
+<body class="admin">
+  <header class="admin-top">
+    <div class="admin-top-inner">
+      <strong class="admin-title">Portfolio admin</strong>
+      <span class="admin-status" id="status" role="status" aria-live="polite"></span>
+      <div class="admin-actions">
+        <button class="abtn" type="button" id="btn-preview">Preview</button>
+        <button class="abtn" type="button" id="btn-download">Download JSON</button>
+        <button class="abtn" type="button" id="btn-import">Import JSON</button>
+        <button class="abtn" type="button" id="btn-discard">Discard changes</button>
+        <button class="abtn abtn-primary" type="button" id="btn-save">Save to GitHub</button>
+        <a class="abtn" href="../index.html">View site</a>
+        <input type="file" id="file-import" accept="application/json,.json" hidden>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-shell">
+    <nav class="admin-nav" id="nav" aria-label="Sections"></nav>
+    <main class="admin-main" id="panel" tabindex="-1">Loading…</main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

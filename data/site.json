@@ -1,0 +1,394 @@
+{
+  "profile": {
+    "name": "Muhammad Aulia",
+    "initials": "MA",
+    "avatar": "assets/img/me/MuhammadAulia.jpg",
+    "headline": "Turning raw data into decisions you can trust.",
+    "intro": "I'm Muhammad Aulia, a data engineer and data analyst in Jakarta. I build ETL pipelines and dashboards at scale, and explore machine learning and computer vision.",
+    "location": "Jakarta, Indonesia",
+    "email": "adheaulia9578@gmail.com",
+    "socials": [
+      {
+        "type": "youtube",
+        "url": "https://www.youtube.com/@DeinonyCode/videos"
+      },
+      {
+        "type": "instagram",
+        "url": "https://www.instagram.com/muhammadauliaa_/"
+      },
+      {
+        "type": "linkedin",
+        "url": "https://www.linkedin.com/in/muhammad-aulia-6a7491215/"
+      },
+      {
+        "type": "github",
+        "url": "https://github.com/MuhammadAuliaa?tab=repositories"
+      }
+    ]
+  },
+  "pages": {
+    "about": {
+      "title": "Hey, Aulia here! A little more about me.",
+      "photo": "assets/img/me/MuhammadAulia.jpg",
+      "paragraphs": [
+        "I'm a fresh graduate in Informatics from Universitas Teknologi Yogyakarta, now based in Jakarta. I got into data because I like turning messy numbers into something people can act on.",
+        "My work covers data engineering and analysis: ETL with Pentaho, PostgreSQL, Airflow and AWS, and dashboards in Metabase, Looker Studio, Tableau and Power BI. On the side I explore machine learning, deep learning and computer vision with Python and TensorFlow.",
+        "I also create content on data science, data analytics and machine learning, sharing what I learn on YouTube and Instagram.",
+        "My goal is to keep deepening my understanding of information technology while contributing value to the big data field."
+      ]
+    },
+    "writing": {
+      "title": "Writing on data, dashboards, and machine learning.",
+      "intro": "Articles covering the projects I build and what I learn along the way, mostly on data analysis, deep learning and computer vision. Written in Bahasa Indonesia on Medium."
+    },
+    "projects": {
+      "title": "Models, dashboards, and other things I've built.",
+      "intro": "Projects applying machine learning, data analysis, computer vision and deep learning to real problems."
+    },
+    "experience": {
+      "title": "Where I've worked, studied, and what I've earned.",
+      "intro": "A strong profile in big data and artificial intelligence, backed by hands-on projects in data processing and applied AI."
+    }
+  },
+  "strip": [
+    {
+      "image": "assets/img/dataScientist/debatCapres.png",
+      "label": "Sentiment analysis",
+      "caption": "Analisis Sentimen Debat Capres 2024"
+    },
+    {
+      "image": "assets/img/dataAnalyst/dashboardRumahSakit.png",
+      "label": "Hospital dashboard",
+      "caption": "Hospital dashboard with Looker Studio"
+    },
+    {
+      "image": "assets/img/computerVision/platKendaraan.png",
+      "label": "Plate detection",
+      "caption": "Vehicle plate detection using CNN"
+    },
+    {
+      "image": "assets/img/dataAnalyst/dashboardBNISekuritas.png",
+      "label": "Stock dashboard",
+      "caption": "Stock volume spike dashboard"
+    },
+    {
+      "image": "assets/img/computerVision/soundDegla.png",
+      "label": "Sound-Degla",
+      "caption": "Smart glasses for the deaf (PKM-KC)"
+    }
+  ],
+  "work": [
+    {
+      "company": "PT Inovasi Niaga Integrasi (Waizly)",
+      "location": "Jakarta",
+      "role": "Data Engineer",
+      "type": "Full time",
+      "start": "2024-08",
+      "end": "2025-02",
+      "current": false,
+      "duration": "6 months",
+      "logo": "WZ",
+      "bullets": [
+        "**ETL (Pentaho):** managing the extract, transform, load process so product data in the warehouse is clean and ready to use.",
+        "**PostgreSQL:** storing and managing product data in a structured, accessible database.",
+        "**Database design:** designing schemas for efficient querying and analysis of product warehouses.",
+        "**AWS:** securely managing and storing data with scalability and integration.",
+        "**Airflow:** automating and monitoring ETL pipelines to keep data up to date.",
+        "**Metabase:** improving WMS table structures and building dashboards for analysis."
+      ]
+    },
+    {
+      "company": "PT BNI Sekuritas",
+      "location": "Yogyakarta",
+      "role": "Data Analyst",
+      "type": "Project-based internship",
+      "start": "2024-04",
+      "end": "2024-07",
+      "current": false,
+      "duration": "4 months",
+      "logo": "BN",
+      "bullets": [
+        "Retrieved IDX Composite, LQ45 and Sharia stock data with Python Yahoo Finance.",
+        "Ran exploratory data analysis with Matplotlib, Seaborn and Plotly.",
+        "Built a technical analysis system focused on volume spikes.",
+        "Forecasted stock data using deep learning.",
+        "Created a Looker Studio dashboard of the top 10 stock spikes in the IDX Composite."
+      ]
+    },
+    {
+      "company": "Universitas Teknologi Yogyakarta",
+      "location": "Yogyakarta",
+      "role": "Assistant Lecturer",
+      "type": "Part time",
+      "start": "2023-02",
+      "end": "2024-06",
+      "current": false,
+      "duration": "1 year 4 months",
+      "logo": "UT",
+      "bullets": [
+        "Teaching assistant for Big Data Analytics, OOP, IT Applications, Coding & Machine Learning, and Machine Learning.",
+        "Helped professors prepare materials and practical sessions.",
+        "Guided students in data processing with RapidMiner and Excel, and programming with Python and SQL."
+      ]
+    },
+    {
+      "company": "PT Kimia Farma",
+      "location": "",
+      "role": "Data Analyst",
+      "type": "Project-based virtual internship",
+      "start": "2022-06",
+      "end": "2022-09",
+      "current": false,
+      "duration": "3 months",
+      "logo": "KF",
+      "bullets": [
+        "Studied data warehouse, data lake and data mart concepts and how they are used in industry.",
+        "Studied DBMS and RDBMS concepts using SQL, and applied big data concepts to business.",
+        "Learned data pipelines and predicting measure values.",
+        "Built an interactive dashboard of Indonesian pharmaceutical data in Google Data Studio."
+      ]
+    },
+    {
+      "company": "PT Carijamu",
+      "location": "",
+      "role": "Data Engineer",
+      "type": "Part time",
+      "start": "2021-01",
+      "end": "2023-03",
+      "current": false,
+      "duration": "2 years 3 months",
+      "logo": "CJ",
+      "bullets": [
+        "Studied the structure and concepts of company database systems.",
+        "Built a system for database access and CRUD operations tailored to application needs.",
+        "Created ETL processes to improve system access on the Carijamu platform.",
+        "Managed database structure, optimized performance, and resolved maintenance issues."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "Universitas Teknologi Yogyakarta",
+      "degree": "Bachelor of Informatics Engineering",
+      "period": "2020 – 2024",
+      "detail": "GPA 3.77 / 4.00 · Sleman, DI Yogyakarta"
+    }
+  ],
+  "awards": [
+    {
+      "date": "10/23",
+      "title": "SINTA 3 Publication — MIB: Jurnal Media Informatika Budidarma",
+      "detail": "Analisis Perbandingan Algoritma SVM, Naive Bayes, dan Perceptron untuk Analisis Sentimen Ulasan Produk Tokopedia."
+    },
+    {
+      "date": "06/23",
+      "title": "Speaker at SENOVTIK",
+      "detail": "Forecasting Produksi Beras Menggunakan LSTM: Menjamin Ketahanan Pangan di Sumatera."
+    },
+    {
+      "date": "03/23 – 11/23",
+      "title": "PKM-KC funding recipient",
+      "detail": "Kacamata Pintar Penyandang Tunarungu Berbasis Artificial Intelligence (Sound-Degla)."
+    },
+    {
+      "date": "07/23",
+      "title": "Surat Pencatatan Ciptaan (HKI)",
+      "detail": "Penerapan Algoritma Kriptografi AES 256 pada Keamanan Data Rekap Transaksi Emiten Saham."
+    }
+  ],
+  "certifications": [
+    {
+      "date": "01/22",
+      "title": "RapidMiner Data Engineering Professional",
+      "detail": "Data access, basic transformations, multiple data sets, pivot tables, routines and simple text processing."
+    },
+    {
+      "date": "05/22",
+      "title": "RapidMiner Machine Learning Professional",
+      "detail": "Classification, regression, scoring, hold-out validation, correlations, feature importance, clustering and association rules."
+    },
+    {
+      "date": "11/22",
+      "title": "Machine Learning Dasar — Dicoding Indonesia",
+      "detail": "Program Baparekraf Digital Talent: Python, data visualization and machine learning."
+    }
+  ],
+  "skills": [
+    {
+      "group": "Data engineering",
+      "items": [
+        "SQL",
+        "PostgreSQL",
+        "DBeaver",
+        "Pentaho",
+        "Airflow",
+        "AWS",
+        "Web crawling & scraping"
+      ]
+    },
+    {
+      "group": "Analytics & BI",
+      "items": [
+        "Metabase",
+        "Looker Studio",
+        "Tableau",
+        "Power BI",
+        "Spreadsheet",
+        "Microsoft Office"
+      ]
+    },
+    {
+      "group": "Machine learning",
+      "items": [
+        "Python",
+        "TensorFlow",
+        "Keras",
+        "PyTorch",
+        "Scikit-Learn",
+        "RapidMiner",
+        "ChatGPT",
+        "Gemini"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "title": "Dashboard Motorcycle Sales (Power BI)",
+      "date": "2025-01-18",
+      "url": "https://medium.com/@adheaulia/dashboard-motorcycle-sales-power-bi-a695421fa006",
+      "summary": "An interactive Power BI dashboard on motorcycle sales: revenue by model and group, and weekly sales trends.",
+      "image": "https://cdn-images-1.medium.com/max/1024/1*AIRlvN-Xv--uxf-JMLn_GA.png",
+      "slug": "dashboard-motorcycle-sales",
+      "body": "![](https://cdn-images-1.medium.com/max/1024/1*AIRlvN-Xv--uxf-JMLn_GA.png)\n\nDashboard Penjualan Sepeda Motor adalah visualisasi interaktif yang dibuat menggunakan Power BI untuk memberikan gambaran komprehensif tentang kinerja penjualan sepeda motor. Dashboard ini menampilkan data penting seperti volume penjualan, pendapatan, analisis regional, tren penjualan, dan kinerja produk, sehingga memudahkan pengguna dalam memahami pola penjualan dan mengevaluasi strategi bisnis. Dengan fokus pada pengambilan keputusan berbasis data, dashboard ini membantu mengidentifikasi peluang pasar, mengoptimalkan strategi pemasaran, dan meningkatkan efisiensi operasional.\n\n### **Perbandingan antara setiap jenis sepeda motor**\n\nTerdapat beberapa tipe pada motor yang dimana pada visualisasi bar chart ini akan dilakukan perbandingan dari tiap-tiap jenis kendaraan bermotor berdasarkan revenue/keuntungan dari tiap kendaraan. Hasil visualisasi menampilkan motor type riorio memiliki total revenue terbesar diantar type motor lainnya yaitu 132 milliar dari bulan November hingga desember 2023.\n\n![](https://cdn-images-1.medium.com/max/313/1*a_aHLpD2CmpgP7Onr8SJMQ.png \"Revenue by Motorcycle Name\")\n\n### Perbandingan antara setiap kelompok sepeda motor\n\nTerdapat 3 group kendaraan bermotor yaitu matic, cub, dan sport yang dimana akan dilakukan perbandingan berdasarkan revenue terbesar pada tiap group kendaraan bermotor. Hasil dari perbandingan menunjukkan bahwa motor matic memiliki pendapatan terbesar dibandingkan cub & sport yaitu sebesar 330 Miliar dari bulan November hingga desember 2023.\n\n![](https://cdn-images-1.medium.com/max/345/1*h7AAqJRGTCxy1iCbEvfNIg.png \"Revenue by Motorcycle Group\")\n\n### Tren Penjualan Setiap Jenis Sepeda Motor\n\nPada visualisasi trend line dibawah dilakukan perbandingan terhadap jenis kendaraan bermotor berdasarkan quantity penjualan per-minggu nya. Hasil dari visualisasi menunjukkan bahwa penjualan tertinggi pada bulan November hingga desember 2023 terdapat pada motor deva dan bitbit yang dimana adanya peningkatan penjualan dari jenis kendaraan tersebut dalam 2 bulan.\n\n![](https://cdn-images-1.medium.com/max/449/1*Kuo1YVjpYM8xwYuPJF5YTQ.png \"Trend Motorcycle Name by Quantity\")\n\n### Tren Penjualan Tiap Kelompok Sepeda Motor\n\nDilakukan visualisasi trend line terhadap group motor yaitu cub, matic, dan sport berdasarkan quantity penjualan per-minggu nya. Hasil dari visualisasi menunjukkan perbedaan penjualan yang signifikan dari tiap group motor. Penjualan tertinggi ada pada motor matic yang konsisten mengalami kenaikkan per-minggu nya dari 1307 hingga 1691 quantity penjualan.\n\n![](https://cdn-images-1.medium.com/max/446/1*N2Ff9bFyj7pgyfyCj8uNKA.png \"Trend Motorcycle Group by Quantity\")\n\nKESIMPULAN:\n\nDari visualisasi, terlihat peningkatan penjualan pada Desember 2023, terutama untuk model tertentu. Kelompok motor seperti matic mendominasi pendapatan, sementara kota-kota teratas menyumbang volume penjualan terbanyak. Tren menunjukkan pola penjualan konsisten di beberapa kelompok motor, memberikan wawasan untuk strategi pemasaran yang lebih fokus.\n\nSekian dan thankyou, see u in another dashboard gengss.. :)"
+    },
+    {
+      "title": "Exploratory Data Analysis Adidas Sales Product with Python",
+      "date": "2024-07-03",
+      "url": "https://medium.com/@adheaulia/exploratory-data-analysis-adidas-sales-product-with-python-5371ad432088",
+      "summary": "Exploring Adidas product sales with Python to uncover patterns, trends and anomalies in the data.",
+      "image": "https://cdn-images-1.medium.com/max/1024/1*RmLt2pacEUREYTHNIviyLw.png",
+      "slug": "exploratory-data-analysis-adidas-sales-product-with-python",
+      "body": "![](https://cdn-images-1.medium.com/max/1024/1*RmLt2pacEUREYTHNIviyLw.png)\n\n> **Exploratory Data Analysis (EDA)** adalah proses awal dalam analisis data yang bertujuan untuk memahami karakteristik utama dari dataset melalui teknik visualisasi dan statistik, mengidentifikasi pola dan anomali, serta merumuskan hipotesis yang dapat diuji lebih lanjut. EDA membantu dalam menggali wawasan mendalam sebelum melangkah ke tahap analisis lanjutan atau pembangunan model prediktif.\n\nDalam project ini, kita akan melakukan **Exploratory Data Analysis (EDA) pada data penjualan produk Adidas** menggunakan **Python**. EDA akan membantu kita mengidentifikasi pola, tren, dan anomali dalam data penjualan, serta memberikan wawasan berharga mengenai performa penjualan. Dengan memanfaatkan library seperti Pandas, Matplotlib, dan Seaborn, kita akan memvisualisasikan data untuk menemukan area dengan penjualan terbaik, produk paling laris, dan periode penjualan tertinggi.\n\n**Sampel Data**\n\nlink : [https://www.kaggle.com/code/ahmedabbas757/adidas-sales-eda/input](https://www.kaggle.com/code/ahmedabbas757/adidas-sales-eda/input)\n\n![](https://cdn-images-1.medium.com/max/1024/1*idlD6lqgjbV6jE204zPq7g.png \"Data Product Adidas\")\n\nAdapun purpose dari project kali ini, diantaranya :\n\n1. Data Understanding\n\n2. Cleaning Data\n\n3. Data Visualization\n\n4. Exploratory Data Analysis\n\nHasil yang diharapkan :\n\n- Pemahaman yang mendalam mengenai performa penjualan produk Adidas.\n\n- Visualisasi yang jelas dan informatif mengenai data penjualan.\n\n- Strategi penjualan yang lebih baik berdasarkan analisis data.\n\n**DATA UNDERSTANDING**\n\nPada tahap Data Understanding, kitaakan mendalami struktur dan karakteristik dataset penjualan produk Adidas dari tahun 2020–2021. Dataset ini mencakup atribut-atribut seperti Retailer, Date, Region, State, City. Selain itu, atribut Product, Price per Unit, Unit Solds, Total Sales, Operating Profit, Sales Method akan dianalisis. Memahami atribut-atribut ini akan membantu kita mengidentifikasi pola penjualan, performa berdasarkan lokasi dan produk, serta faktor-faktor yang mempengaruhi profitabilitas penjualan produk Adidas.\n\n![](https://cdn-images-1.medium.com/max/465/1*aywNrmbswNAZCW0VjFfH3A.png \"Data Info Attribute\")\n\n**CLEANING DATA**\n\nPada tahap Cleaning Data, kami memastikan kualitas data dengan menghitung proporsi nilai yang hilang.\n\n```\ndata.isna().sum() / data.shape[0]\n```\n\nmenghapus baris dengan nilai hilang pada kolom “Price per Unit”.\n\n```\n# drop column have missing value in Price per units columns\ndata.dropna(subset = \"Price per Unit\", inplace = True)\n```\n\nmenghitung jumlah duplikasi.\n\n```\ndata.duplicated().sum()\n```\n\nmenghasilkan statistik deskriptif untuk kolom kategorikal.\n\n```\n(data.describe(include = object))\n```\n\n**DATA VISUALIZATION**\n\nPada tahap Data Visualization ini, kita menggunakan berbagai teknik visualisasi untuk menggambarkan dan menganalisis data penjualan produk Adidas. Berikut penjelasan dari setiap tahapan visualization yang dilakukan :\n\n**Retailer**\n\nVisualisasi ini menghitung jumlah transaksi atau aktivitas penjualan yang dilakukan oleh setiap retailer. Grafik ini membantu kita memahami kontribusi relatif masing-masing retailer terhadap total penjualan.\n\n![](https://cdn-images-1.medium.com/max/580/1*IptpsjTya0ZJJkQ8catbFw.png \"Visualization Count Retailer\")\n\n**Season**\n\nDengan menambahkan atribut musiman seperti winter, spring, summer, dan autumn, kita menghitung jumlah penjualan untuk setiap musim. Ini memungkinkan kita untuk melihat pola penjualan yang berkaitan dengan perubahan musim dalam tahun.\n\n![](https://cdn-images-1.medium.com/max/1024/1*i7l2AD1-w5_E1Rck3AUG3g.png)\n\n![](https://cdn-images-1.medium.com/max/790/1*4vWMFtXTNphELYEhGBjT-w.png \"Visualization Count Season/Year\")\n\n**Region**\n\nGrafik ini menggambarkan jumlah penjualan berdasarkan wilayah geografis di mana penjualan dilakukan. Ini membantu dalam membandingkan performa penjualan antar wilayah dan mengidentifikasi area dengan penjualan tertinggi.\n\nHasil visualisasi menunjukkan bahwa wilayah West memiliki jumlah penjualan tertinggi dengan 2,446 transaksi. Wilayah Northeast menyusul dengan 2,375 transaksi, diikuti oleh Midwest dengan 1,865 transaksi. South mencatat 1,725 transaksi, sementara wilayah Southeast memiliki jumlah penjualan terendah dengan 1,224 transaksi.\n\n![](https://cdn-images-1.medium.com/max/1024/1*eQn1qwLfNDc0Wkl6GLiI_A.png \"Visualization Count Region\")\n\n**State**\n\nVisualisasi ini menunjukkan jumlah penjualan berdasarkan negara bagian tempat transaksi terjadi. Hal ini memungkinkan analisis lebih detail dari pada level wilayah untuk memahami kontribusi setiap negara bagian terhadap total penjualan.\n\n![](https://cdn-images-1.medium.com/max/1024/1*PD9jzquv6duYo_Fg1a5wkw.png \"Visualization Count State\")\n\n**City**\n\nGrafik ini memberikan gambaran jumlah penjualan yang terjadi di setiap kota. Dengan demikian, kita dapat mengidentifikasi kota-kota dengan aktivitas penjualan paling tinggi dan merancang strategi pemasaran yang lebih terfokus.\n\n![](https://cdn-images-1.medium.com/max/1024/1*sEdhopVM7lvujblOcuPChg.png \"Visualization Count City\")\n\n**Product**\n\nVisualisasi ini menghitung jumlah penjualan untuk setiap jenis produk Adidas yang dijual. Ini membantu kita mengidentifikasi produk yang paling laris dan memahami preferensi pelanggan terhadap produk tertentu.\n\n![](https://cdn-images-1.medium.com/max/746/1*MJV7jD2oXFRqFlunOxrJtA.png \"Visualization Count Product Adidas\")\n\n**Price per Unit**\n\nVisualisasi Price per Unit menunjukkan distribusi harga per unit untuk produk Adidas yang dijual dalam dataset. Grafik ini membantu kita memahami pola harga jual produk, dari harga terendah hingga tertinggi. Dengan melihat visualisasi ini, dapat terlihat apakah harga per unit terkonsentrasi pada rentang tertentu atau bervariasi luas. Informasi ini penting dalam memahami segmentasi harga produk, potensi profitabilitas, serta strategi penetapan harga yang dapat diterapkan untuk meningkatkan penjualan atau keuntungan.\n\n![](https://cdn-images-1.medium.com/max/571/1*nInK09iOmcm3GPnMZGWr3w.png \"Visualization Price per Unit Adidas\")\n\n**Unit Sold**\n\nGrafik ini menunjukkan distribusi jumlah unit yang terjual dalam setiap transaksi. Ini membantu kita memahami volume penjualan secara keseluruhan dan distribusinya.\n\n![](https://cdn-images-1.medium.com/max/571/1*f0MIACG1mPGkEYCUoSxwrQ.png \"Visualization Count Unit Sold\")\n\n**Sales Method**\n\nVisualisasi ini menghitung jumlah penjualan berdasarkan metode penjualan yang digunakan, seperti online atau offline. Hal ini memungkinkan analisis terhadap efektivitas berbagai saluran penjualan.\n\n![](https://cdn-images-1.medium.com/max/666/1*zQ64faGyukMYsUBK5BEJug.png \"Visualization Sales Method\")\n\n**EXPLORATORY DATA ANALYSIS**\n\nPada tahap Exploratory Data Analysis (EDA), kita akan menganalisis data penjualan produk Adidas untuk memahami total penjualan, keuntungan operasional, pengaruh musim terhadap penjualan produk, dan performa penjualan di berbagai negara bagian. Tujuan utamanya adalah menggali wawasan yang mendalam untuk mendukung pengambilan keputusan bisnis yang lebih baik.\n\n**Product (Total Sales) & Product (Operating Profit)**\n\nPada tahap ini, dilakukan analisis terhadap produk-produk Adidas berdasarkan total penjualan dan keuntungan operasional. Data akan diurutkan berdasarkan produk untuk menghitung total penjualan dan keuntungan operasional masing-masing produk. Selanjutnya, DataFrame akan dibuat dengan kolom Product, Total Sales, Operating Profit, dan Sales Percentage. Sales Percentage adalah persentase dari keuntungan operasional terhadap total penjualan, yang membantu dalam mengidentifikasi produk-produk yang memberikan kontribusi terbesar terhadap keuntungan.\n\n![](https://cdn-images-1.medium.com/max/1024/1*sNhpdmxtyXW6IGX86CYwbw.png \"Visualization Product (Total Sales & Operating Profit)\")\n\n**Season (Unit Sold)**\n\nPada tahap ini, analisis dilakukan untuk menghubungkan musim dengan jumlah unit yang terjual untuk setiap produk. Dengan menambahkan atribut musiman seperti winter, spring, summer, dan autumn, kita dapat melihat bagaimana pola penjualan berbeda-beda di setiap musim untuk produk tertentu. Analisis ini membantu dalam memahami preferensi konsumen terhadap produk berdasarkan musimnya.\n\n![](https://cdn-images-1.medium.com/max/1024/1*FZTjPjT_KL7a2brbv8HfwA.png \"Visualization Unit Sold/Season (Product)\")\n\n**State (Total Sales) & State (Operating Profit)**\n\nTahap ini melibatkan analisis penjualan total dan keuntungan operasional berdasarkan negara bagian di mana penjualan dilakukan. Data akan diurutkan berdasarkan negara bagian untuk menghitung total penjualan dan keuntungan operasional. Hal ini membantu dalam mengidentifikasi negara bagian mana yang memberikan kontribusi terbesar terhadap total penjualan dan keuntungan, serta dalam mengevaluasi performa penjualan Adidas di setiap wilayah.\n\n![](https://cdn-images-1.medium.com/max/1024/1*uPdwfKSKmYrvCzCOWPmu2g.png \"Visualization State (Total Sales & Operating Profit)\")\n\n**KESIMPULAN**\n\nEDA pada data penjualan produk Adidas dari tahun 2020–2021 memberikan pemahaman mendalam mengenai faktor-faktor yang mempengaruhi performa penjualan. Analisis total penjualan, keuntungan operasional, pengaruh musim, dan performa berdasarkan wilayah membantu mengidentifikasi pola dan tren yang relevan. Hasilnya diharapkan dapat mendukung strategi penjualan yang lebih efektif dan meningkatkan profitabilitas Adidas di masa depan.\n\nSekian untuk projectnya kali ini, see u in another project guys.. :)\n\ngithub : [https://github.com/MuhammadAuliaa/Exploratory-Data-Analysis-Adidas-Product-Sales](https://github.com/MuhammadAuliaa/Exploratory-Data-Analysis-Adidas-Product-Sales)"
+    },
+    {
+      "title": "Kacamata Pintar Penyandang Tunarungu Berbasis Artificial Intelligence (CNN)",
+      "date": "2024-07-01",
+      "url": "https://medium.com/@adheaulia/kacamata-pintar-penyandang-tunarungu-berbasis-artificial-intelligence-cnn-4a62196d84a3",
+      "summary": "How the sign-language-to-text-to-audio model behind the Sound-Degla smart glasses was built with a CNN.",
+      "image": "https://cdn-images-1.medium.com/max/1024/1*jVwRQ0WiqkGgTdiIxrZOLw.png",
+      "slug": "kacamata-pintar-penyandang-tunarungu-berbasis-artificial-int",
+      "body": "![](https://cdn-images-1.medium.com/max/1024/1*jVwRQ0WiqkGgTdiIxrZOLw.png)\n\n> Kacamata pintar berbasis Artificial Intelligence (AI) dengan menggunakan Convolutional Neural Network (CNN) adalah sebuah inovasi teknologi yang dirancang untuk membantu penyandang tunarungu dalam berkomunikasi. Perangkat ini menggabungkan kemampuan AI dengan desain kacamata modern, memungkinkan penerjemahan bahasa isyarat secara real-time ke dalam bentuk teks atau suara. Dengan demikian, kacamata ini dapat meningkatkan kemandirian dan interaksi sosial bagi penyandang tunarungu, membuka pintu menuju dunia yang lebih inklusif.\n\nLangkah awal dalam pembuatan alat ini adalah membuat model untuk menerjemahkan bahasa isyarat ke dalam bentuk teks yang dikonversi ke dalam bentuk audio. Model ini nantinya akan digunakan pada alat yang akan dibuat. Berikut adalah diagram alur untuk pembuatan model.\n\n![](https://cdn-images-1.medium.com/max/591/1*MqcGIz3B0gAzotjpJprB5Q.png \"Alur Pembuatan Sistem\")\n\nDalam bagian ini, sistem menggambarkan hasil yang dicapai dalam deteksi bahasa isyarat menggunakan kacamata pintar Sound-Degla. kacamata cerdas ini menggunakan Convolutional Neural Network (CNN) sebagai model utama untuk mengidentifikasi bahasa isyarat Bisindo. Sampel dataset dapat dilihat pada gambar di bawah.\n\n![](https://cdn-images-1.medium.com/max/540/1*d4EP_WyIvtemaNqUfR_dDg.png \"Sample Dataset\")\n\nModel CNN yang terintegrasi ke dalam kacamata pintar ini mampu mengenali bahasa isyarat Bisindo dengan akurasi yang signifikan. Penggunaan arsitektur CNN telah memungkinkan identifikasi gerakan tangan dengan tingkat akurasi yang memuaskan.\n\n![](https://cdn-images-1.medium.com/max/686/1*VovzZnjmtDHLcQLhkiz6vQ.png \"Arsitektur Convolutional Neural Network (CNN)\")\n\nkacamata pintar Sound-Degla telah mencapai pencapaian yang signifikan. Proses deteksi bahasa isyarat sudah mengenali gerakan tangan dengan akurasi tinggi. Meskipun masih digunakan saat ini, metode spelling teks, di mana huruf-huruf yang terdeteksi diatur menjadi kata-kata, akhirnya menghasilkan hasil dalam bentuk suara melalui proses konversi teks menjadi suara.\n\n![](https://cdn-images-1.medium.com/max/524/1*SRQ5B1ee4nfVlgOIrzFDMA.png \"Kacamata SoundDegla\")\n\nPada akhir proses training, model mencapai nilai loss sebesar 1.0338e-04 dan akurasi kategorikal sebesar 1.0 dengan menggunakan pelatihan epoch sebesar 2000. Performa yang baik selama training menunjukkan bahwa model mampu belajar dengan efektif dari data yang diberikan.\n\n![](https://cdn-images-1.medium.com/max/847/1*DA7EO9ktWv5-SXwfm27vSw.png)\n\n![](https://cdn-images-1.medium.com/max/286/1*CeJWGiDQ-Im1NTGI2h0Y-A.png \"performa training epoch\")\n\nSistem menunjukkan hasil pengujian model dalam kondisi real-time dengan menggunakan objek langsung. Pengujian ini dilakukan untuk mengevaluasi kemampuan kacamata pintar dalam mengenali dan menerjemahkan bahasa isyarat secara langsung saat digunakan oleh penyandang tunarungu. Hasil pengujian ini penting untuk memastikan bahwa model bekerja dengan baik dalam situasi nyata dan dapat memberikan hasil yang akurat dan cepat. Gambar ini menampilkan contoh-contoh prediksi model saat digunakan secara real-time, beserta tingkat akurasi dan respon waktu.\n\n![](https://cdn-images-1.medium.com/max/1024/1*IEYTendydF8i03FIpcu2xA.png \"Testing Kacamata SoundDegla menggunakan Convolutional Neural Network\")\n\nOke, sekian untuk project kali ini. See u in another project guyss :)\n\nGithub : [https://github.com/MuhammadAuliaa/KacamataPintar-SoundDegla-](https://github.com/MuhammadAuliaa/KacamataPintar-SoundDegla-)"
+    },
+    {
+      "title": "Deteksi & Klasifikasi Plat Kendaraan Menggunakan Convolutional Neural Network (CNN)",
+      "date": "2024-06-30",
+      "url": "https://medium.com/@adheaulia/deteksi-klasifikasi-plat-kendaraan-menggunakan-convolutional-neural-network-cnn-a203198f6e86",
+      "summary": "An introduction to detecting vehicle plates and classifying their characters with a convolutional neural network.",
+      "image": "https://cdn-images-1.medium.com/max/1024/1*UwgIo0JPpiw9QTpPAblakw.png",
+      "slug": "deteksi-klasifikasi-plat-kendaraan-menggunakan-convolutional",
+      "body": "![](https://cdn-images-1.medium.com/max/1024/1*UwgIo0JPpiw9QTpPAblakw.png)\n\n**Apa Itu Deteksi dan Klasifikasi Karakter Plat Kendaraan?**\n\n> Deteksi dan klasifikasi karakter plat kendaraan adalah proses menggunakan teknologi komputer untuk membaca dan mengenali huruf dan angka pada plat kendaraan. Proses ini penting untuk berbagai aplikasi seperti pengawasan lalu lintas, manajemen parkir, dan penegakan hukum. Dengan teknologi ini, kita bisa otomatis membaca plat kendaraan tanpa perlu campur tangan manusia, membuat proses menjadi lebih cepat dan efisien.\n\n**Metode yang digunakan?**\n\nDeteksi karakter dilakukan dengan menggunakan contour, yang mencari tepi dan bentuk huruf serta angka pada plat kendaraan. Setelah karakter terdeteksi, Convolutional Neural Network (CNN) digunakan untuk mengenali dan mengklasifikasikan karakter tersebut, sehingga kita dapat mengetahui huruf dan angka yang ada pada plat kendaraan.\n\n**Pengumpulan Data?**\n\nData dikumpulkan dengan mengambil gambar plat kendaraan di berbagai lokasi. Setiap gambar diambil dengan hati-hati untuk memastikan kualitas dan keterbacaan yang baik. Lokasi-lokasi tersebut mencakup berbagai kondisi cahaya dan sudut pandang untuk memastikan bahwa model yang akan digunakan dapat bekerja dengan baik dalam berbagai situasi. Sampel data dapat dilihat pada gambar di bawah.\n\n![](https://cdn-images-1.medium.com/max/931/1*Zo8IOlzccs38ZZ31lDrXTg.png \"Sampel Data Plat Kendaraan\")\n\n**Training Data**\n\nModel Convolutional Neural Network (CNN) dilatih menggunakan data gambar plat kendaraan yang telah diproses. Selama pelatihan, model berhasil mencapai akurasi pada data pelatihan sebesar 97.98% dengan nilai loss sebesar 0.0735. Ketika diuji dengan data validasi yang tidak terlibat dalam pelatihan, model memperlihatkan kinerja dengan nilai loss sebesar 0.4026 dan akurasi sebesar 88.71%. Kinerja metode ini menggambarkan kemampuan model dalam mengenali dan mengklasifikasikan karakter pada plat kendaraan dalam situasi yang berbeda. Hasil kinerja dapat dilihat pada gambar di bawah.\n\n![](https://cdn-images-1.medium.com/max/1024/1*snp_FMwlBvybRS6pJnhCJw.png \"Interface Training Karakter (CNN)\")\n\n![](https://cdn-images-1.medium.com/max/1024/1*wpQ6XphkUoCSoxJn4aWvpw.png \"Performa Training Karakter (CNN)\")\n\n**Testing deteksi dan klasifikasi plat kendaraan**\n\nSistem berhasil melakukan testing dengan input data dari kendaraan motor dan mobil, menunjukkan performa yang sangat baik dalam deteksi dan klasifikasi karakter plat. Contohnya, sistem mampu dengan akurat mendeteksi dan mengklasifikasikan plat kendaraan mobil dengan nomor “B 2734 J” serta plat kendaraan motor dengan nomor “AB 4720 WL”. Hal ini menunjukkan bahwa model yang dikembangkan mampu mengatasi variasi dalam jenis kendaraan dan memproses data dengan hasil yang memuaskan dalam mengenali karakter-karakter plat kendaraan. Hasil testing dapat dilihat pada gambar di bawah.\n\n![](https://cdn-images-1.medium.com/max/1024/1*lijRv1qcg84lWpekxrQ6Qw.png \"Testing Kendaraan Motor\")\n\n![](https://cdn-images-1.medium.com/max/1024/1*5Jqe7T1igF0KDxEJXJi3bQ.png \"Testing Kendaraan Mobil\")\n\nOkeee, segitu aja untuk project computer vision kali ini, semoga bermanfaat. Sampai ketemu di project selanjutnya.\n\nGithub : [https://github.com/MuhammadAuliaa/Vehicle-Plate-Detection-CNN-](https://github.com/MuhammadAuliaa/Vehicle-Plate-Detection-CNN-)"
+    },
+    {
+      "title": "Analisis Sentimen Debat Capres 2024 (Naive Bayes Classifier)",
+      "date": "2024-06-17",
+      "url": "https://medium.com/@adheaulia/analisis-sentimen-debat-capres-2024-naive-bayes-classifier-90061bbb0949",
+      "summary": "A walkthrough of the code for sentiment analysis of the 2024 presidential debate using a Naive Bayes classifier.",
+      "image": "https://cdn-images-1.medium.com/max/1024/1*Mr1Qo3AHTrcSzi4IoV1fvg.png",
+      "slug": "analisis-sentimen-debat-capres-2024",
+      "body": "![](https://cdn-images-1.medium.com/max/1024/1*Mr1Qo3AHTrcSzi4IoV1fvg.png)\n\nHeyyoo.. di artikel pertama kali ini, aku bakal nge-spill kode program untuk analisis sentimen terhadap debat capres 2024 menggunakan algoritma *Naive Bayes Classifier*. Oiyaa, ini cuma kode program doang sama penjelasan tipis-tipis aja sih. Buat kalian yang pengen mempelajari konsep programnya lebih detail, bisa tonton video di bawah.\n\nSebelum kita mulai ngodingnya, pastikan kalian udah download datanya :\n\n*Data Calon Presiden :* [https://drive.google.com/drive/folders/14zCtetLTJLgIZC5v4KIq9SVMgS6GyakH](https://drive.google.com/drive/folders/14zCtetLTJLgIZC5v4KIq9SVMgS6GyakH)\n\n*Data Hasil Preprocessing :*\n\n[https://drive.google.com/drive/folders/19_LEyMVqK5G8wrm9y79g-CX5ZcH3LKin](https://drive.google.com/drive/folders/19_LEyMVqK5G8wrm9y79g-CX5ZcH3LKin)\n\n*Data Hasil Translate :*\n\n[https://drive.google.com/drive/folders/13yfeWdt87gCIV4touPlAHe1v7VkfL976](https://drive.google.com/drive/folders/13yfeWdt87gCIV4touPlAHe1v7VkfL976)\n\nOkee.. Langsung aja\n\nPastikan kalian sudah mengatur posisi path folder data seperti gambar di :\n\n![](https://cdn-images-1.medium.com/max/621/1*G_VOGSQl9_WZ4aGIlTRL2A.png \"Folder Data Calon Presiden\")\n\nnah, di tiap folder data menyimpan file yang berbeda :\n\n**dataCapres** -> anies.csv | prabowo.csv | ganjar.csv\n\n**dataPreprocessing** -> hasilPreprocessingAnies.csv | hasilPreprocessingPrabowo.csv | hasilPreprocessingGanjar.csv\n\n**dataTerjemahan** -> TerjemahanAnies.csv | TerjemahanPrabowo.csv | TerjemahanGanjar.csv\n\n**Import Library**\n\nPastikan kalian sudah install beberapa library yang dibutuhkan ya\n\n```\n!pip install Sastrawi tweet-preprocessor textblob wordcloud nltk\n```\n\n```\nimport pandas as pd\nimport re\nimport seaborn as sns\nimport matplotlib.pyplot as plt\nimport Sastrawi\nfrom Sastrawi.StopWordRemover.StopWordRemoverFactory import StopWordRemoverFactory, StopWordRemover, ArrayDictionary\nimport preprocessor as p\nfrom textblob import TextBlob\nimport nltk\nfrom nltk.stem import PorterStemmer\nfrom nltk.tokenize import word_tokenize\n\nnltk.download('punkt')\n```\n\n**Cleaning Data**\n\nnahh kalo disini kita bakal import data yang akan kita gunakan untuk analisis sentimen sekalian kita bakal bersihin datanya. Oiyaa.. Di praktik kali ini kita bakal coba lakukan analisis sentimen untuk satu data capres aja ya, ntar kalo kebanyakkan jadi ribet sendiri. Tapi tenang aja, kalo kalian pengen melakukan analisis sentimen untuk data capres lain kalian tinggal ganti aja nama file pas proses import datanya.\n\n```\ndf = pd.read_csv(\"dataCapres/anies.csv\")\ndf.head()\n```\n\ndari kode di atas, kita bakal melakukan analisis sentimen untuk calon presiden Anies Baswedan. Kalo kalian pengen capres yang lain, tinggal sesuaikan aja.\n\nMengambil atribut “full_text”, “username”, “created_at” :\n\n```\ndf = df[['full_text', 'username', 'created_at']]\ndf\n```\n\nMenghapus data duplicated & missing value :\n\n```\ndf = df.drop_duplicates(subset=['full_text'])\ndf = df.dropna()\n```\n\nMenghapus beberapa simbol dan elemen pada data :\n\n```\ndef clean_twitter_text(text):\n  text = re.sub(r'@[A-Za-z0-9_]+', '', text)\n  text = re.sub(r'#\\w+', '', text)\n  text = re.sub(r'RT[\\s]+', '', text)\n  text = re.sub(r'https?://\\S+', '', text)\n\n  text = re.sub(r'[^A-Za-z0-9 ]', '', text)\n  text = re.sub(r'\\s+', ' ', text).strip()\n\n  return text\n\ndf['full_text'] = df['full_text'].apply(clean_twitter_text)\n```\n\nMengubah data teks menjadi huruf kecil (lower) :\n\n```\ndf['full_text'] = df['full_text'].str.lower()\n```\n\n**Preprocessing Data**\n\nSekarang kita masuk ke preprocessing data. Di tahap ini harusnya data yang kita punya sudah lumayan bersih ya, tinggal di poles dikit-dikit aja sebelum kita labeling datanya menggunakan algoritma *naive bayes classifier.*\n\nNormalisasi data :\n\n```\n# Normalisasi\nnorm = {\" yg \": \" yang \", \" ganjar \":\" \", \" prabowo \": \" \", ' nggak ':' tidak ', ' gak ':' tidak ' ,' bangetdari ':' banget dari ','vibes ':' suasana ' ,'mantab ':' keren ',' benarsetuju ': ' benar setuju ',' ganjarmahfud ':' ganjar mahfud ', ' stylish ':' bergaya ',' ngapusi ':' bohong ',' gede ':' besar ', ' all in ':' yakin ', ' blokkkkk ':' goblok ', ' blokkkk ':' goblok ', ' blokkk ':' goblok ' ,' blokk ':' goblok ' , ' blok ':' goblok ',' ri ':' republik indonesia' ,' kem3nangan ':' kemenangan ', ' sat set ':' cepat ' ,' ala ':' dari ' ,' best ':' terbaik ' ,' mantab ':' mantap ' ,' bgttt ' : ' banget ' ,\" gue \": \" saya \", \" hrs \": \" harus \", \" fixed \":\" tetap \", ' blom ':' belum ', ' aing ': ' aku ', ' tehnologi ':' teknologi ', ' jd ':' jadi ', ' dg ':' dengan ', ' kudu ':' harus ', ' jk ':' jika ', ' problem ':' masalah ', ' iru ':' itu ', ' duit ':' uang ', ' duid ':' uang ', ' bgsd ':' bangsat ', ' jt ':' juta ', ' stop ':' berhenti ', ' ngeri ':' seram ', ' turu ':' tidur ', ' early ':' awal ', ' pertamna ':' pertamina ', ' yg ':' yang ', ' mnurut ':' menurut ', ' trus ':' terus ', ' msh ':' masih ', ' simple ':' mudah ', ' worth ':' layak ', 'problem ':' masalah ', ' hny ':' hanya ', ' dn ':' dan ', ' jln ':' jalan ', ' bgt ':' banget ', ' yg ':' yang ', ' ga ': ' tidak ', ' text ':' teks ', ' end ':' selesai ', ' kelen ':' kalian ', ' jd ':' jadi ', ' tuk ':' untuk ', ' kk ':' kakak '}\n\ndef normalisasi(str_text):\n  for i in norm:\n    str_text = str_text.replace(i, norm[i])\n  return str_text\n\ndf['full_text'] = df['full_text'].apply(lambda x: normalisasi(x))\ndf\n```\n\nStopwords :\n\n```\n# Stopwords\nmore_stop_words = [\"tidak\"]\n\nstop_words = StopWordRemoverFactory().get_stop_words()\nstop_words.extend(more_stop_words)\n\nnew_array = ArrayDictionary(stop_words)\nstop_words_remover_new = StopWordRemover(new_array)\n\ndef stopword(str_text):\n  str_text = stop_words_remover_new.remove(str_text)\n  return str_text\n\ndf['full_text'] = df['full_text'].apply(lambda x: stopword(x))\ndf\n```\n\nTokenize :\n\n```\n# Tokenize\ntokenized = df['full_text'].apply(lambda x:x.split())\ntokenized\n```\n\nStemming :\n\n```\n# Stemming\nfrom Sastrawi.Stemmer.StemmerFactory import StemmerFactory\n\ndef stemming(text_cleaning):\n  factory = StemmerFactory()\n  stemmer = factory.create_stemmer()\n  do = []\n  for w in text_cleaning:\n    dt = stemmer.stem(w)\n    do.append(dt)\n  d_clean = []\n  d_clean = \" \".join(do)\n  print(d_clean)\n  return d_clean\n\ntokenized = tokenized.apply(stemming)\n```\n\n**Labeling Data**\n\nProses analisis sentimen udah hampir kelar, gimana preprocessing datanya, ada nemu error ga?? harusnya aman lah ya, paling agak lama di proses stemming sih hehe…\n\nSekarang kita masuk ke proses labeling sentimen data (positif, netral, negatif) menggunakan metode textblob.\n\nJangan lupa import data yang ada di folder **dataTerjemahan** :\n\n```\ndata = pd.read_csv(\"dataTerjemahan/TerjemahanAnies.csv\", index_col=0)\ndata\n```\n\nLabeling data berdasarkan atribut tweet_english (positif, netral, negatif) :\n\n```\ndata_tweet = list(data['tweet_english'])\npolaritas = 0\n\nstatus = []\ntotal_positif = total_negatif = total_netral = total = 0\n\nfor i, tweet in enumerate(data_tweet):\n    analysis = TextBlob(tweet)\n    polaritas += analysis.polarity\n\n    if analysis.sentiment.polarity > 0.0:\n        total_positif += 1\n        status.append('Positif')\n    elif analysis.sentiment.polarity == 0.0:\n        total_netral += 1\n        status.append('Netral')\n    else:\n        total_negatif += 1\n        status.append('Negatif')\n\n    total += 1\n\nprint(f'Hasil Analisis Data:\\nPositif = {total_positif}\\nNetral = {total_netral}\\nNegatif = {total_negatif}')\nprint(f'\\nTotal Data : {total}')\n```\n\nMenampilkan data hasil labeling di atribut klasifikasi :\n\n```\ndata['klasifikasi'] = status\ndata\n```\n\n**Klasifikasi Sentimen (Naive Bayes Classifier)**\n\nStep terakhirr… Kita tinggal labeling lagi menggunakan metode *Naive Bayes Classifier. *bedanya apa bang? bedanya di kode sebelumnya kita labeling menggunakan textblob, tapi di step kali ini kita melakukan labeling menggunakan algoritma *Machine Learning,* jadi sekalian kita bisa lihat hasil akurasi dari metode labeling data yang kita lakukan.\n\n```\ndataset = data.drop(['full_text'], axis=1, inplace=False)\ndataset = [tuple(x) for x in dataset.to_records(index=False)]\n```\n\nproses training data yang dilakukan berdasarkan atribut *‘klasifikasi’* :\n\n```\nimport random\n\nset_positif = []\nset_negatif = []\nset_netral = []\n\nfor n in dataset:\n    if(n[1] == 'Positif'):\n      set_positif.append(n)\n    elif(n[1] == 'Negatif'):\n      set_negatif.append(n)\n    else:\n      set_netral.append(n)\n\nset_positif = random.sample(set_positif, k=int(len(set_positif)/2))\nset_negatif = random.sample(set_negatif, k=int(len(set_negatif)/2))\nset_netral = random.sample(set_netral, k=int(len(set_netral)/2))\n\ntrain = set_positif + set_negatif + set_netral\n\ntrain_set = []\n\nfor n in train:\n     train_set.append(n)\n```\n\nMenampilkan hasil akurasi training data menggunakan algoritma *naive bayes classifier *:\n\n```\nfrom textblob.classifiers import NaiveBayesClassifier\ncl = NaiveBayesClassifier(train_set)\nprint(\"Akurasi Test: \", cl.accuracy(dataset))\n```\n\nTahapan analisis sentimen data **calon presiden 2024** dah kelar. Semoga gaada yang error ya, kalo pun ada nemu error temen-temen bisa minta bantu sepuh GPT aja buat benerin error nya :)\n\nHasil perbandingan analisis sentimen terhadap **calon presiden 2024** jika kita visualisasikan seperti gambar di bawah.\n\n![](https://cdn-images-1.medium.com/max/1024/1*jbqDCwAk8EPd5k9vorCHrA.png \"Perbandingan Sentimen Positif Calon Presiden 2024\")\n\n![](https://cdn-images-1.medium.com/max/1024/1*jaiI99SqYkUwSH_Lq8eeEg.png \"Perbandingan Sentimen Negatif Calon Presiden 2024\")\n\n![](https://cdn-images-1.medium.com/max/1024/1*aB43m6Jpv2U1mCb-NmxChw.png \"Perbandingan Akurasi Data Calon Presiden 2024\")"
+    }
+  ],
+  "categories": [
+    {
+      "id": "ml",
+      "label": "Machine & Deep Learning"
+    },
+    {
+      "id": "da",
+      "label": "Data Analyst"
+    },
+    {
+      "id": "cv",
+      "label": "Computer Vision"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Analisis Sentimen Debat Capres 2024",
+      "category": "ml",
+      "icon": "NLP",
+      "url": "https://medium.com/@adheaulia/analisis-sentimen-debat-capres-2024-naive-bayes-classifier-90061bbb0949",
+      "summary": "Sentiment analysis of the 2024 presidential debate using a Naive Bayes classifier."
+    },
+    {
+      "title": "Prediksi Tumor Otak dengan CNN",
+      "category": "ml",
+      "icon": "CNN",
+      "url": "https://medium.com/@adheaulia/analisis-sentimen-debat-capres-2024-naive-bayes-classifier-90061bbb0949",
+      "summary": "Brain tumor prediction from medical images with a convolutional neural network."
+    },
+    {
+      "title": "Vehicle Plate Detection",
+      "category": "cv",
+      "icon": "OD",
+      "url": "https://medium.com/@adheaulia/deteksi-klasifikasi-plat-kendaraan-menggunakan-convolutional-neural-network-cnn-a203198f6e86",
+      "summary": "Detecting and classifying vehicle license plates with a convolutional neural network."
+    },
+    {
+      "title": "Sound-Degla Smart Glasses",
+      "category": "cv",
+      "icon": "SD",
+      "url": "https://medium.com/@adheaulia/kacamata-pintar-penyandang-tunarungu-berbasis-artificial-intelligence-cnn-4a62196d84a3",
+      "summary": "AI-powered smart glasses for the deaf community, funded through the PKM-KC program."
+    },
+    {
+      "title": "Hospital Dashboard",
+      "category": "da",
+      "icon": "LS",
+      "url": "https://lookerstudio.google.com/reporting/11a29dfd-024a-4eef-bccc-1ac121ca7bb1",
+      "summary": "An interactive hospital dashboard built with Google Looker Studio."
+    },
+    {
+      "title": "Stock Volume Spike — BNI Sekuritas",
+      "category": "da",
+      "icon": "LS",
+      "url": "https://lookerstudio.google.com/reporting/a8592bed-8656-4c29-aaa8-479044ff7372",
+      "summary": "A Looker Studio dashboard of the top 10 stock volume spikes in the IDX Composite."
+    },
+    {
+      "title": "Adidas Product Sale",
+      "category": "da",
+      "icon": "EDA",
+      "url": "https://medium.com/@adheaulia/exploratory-data-analysis-adidas-sales-product-with-python-5371ad432088",
+      "summary": "Exploratory data analysis of Adidas product sales with Python."
+    },
+    {
+      "title": "Pegadaian Products & Employees",
+      "category": "da",
+      "icon": "LS",
+      "url": "https://lookerstudio.google.com/reporting/42944305-566f-4ba0-a58c-e471195e7db9",
+      "summary": "A Looker Studio dashboard covering Pegadaian products and employees."
+    },
+    {
+      "title": "Adidas Sales Dashboard",
+      "category": "da",
+      "icon": "GS",
+      "url": "https://docs.google.com/spreadsheets/d/1bNIfRN0cbvmAfWe48Hmfhf7acEJIIty0YQnsd4xK_D8/edit?usp=sharing",
+      "summary": "An Adidas sales dashboard built in Google Sheets."
+    },
+    {
+      "title": "Motorcycle Sales Dashboard",
+      "category": "da",
+      "icon": "PBI",
+      "url": "https://medium.com/@adheaulia/dashboard-motorcycle-sales-power-bi-a695421fa006",
+      "summary": "A motorcycle sales dashboard built with Power BI."
+    },
+    {
+      "title": "Adidas Sales (Tableau)",
+      "category": "da",
+      "icon": "TB",
+      "url": "https://public.tableau.com/app/profile/muhammad.aulia3746/vizzes",
+      "summary": "An Adidas sales dashboard published on Tableau Public."
+    }
+  ]
+}
