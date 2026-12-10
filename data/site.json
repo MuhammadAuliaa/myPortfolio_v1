@@ -52,11 +52,6 @@
   },
   "strip": [
     {
-      "image": "assets/img/uploads/1796893099196-img-6346.jpg",
-      "label": "image 1",
-      "caption": ""
-    },
-    {
       "image": "assets/img/dataAnalyst/dashboardRumahSakit.png",
       "label": "Hospital dashboard",
       "caption": "Hospital dashboard with Looker Studio"
@@ -75,6 +70,11 @@
       "image": "assets/img/computerVision/soundDegla.png",
       "label": "Sound-Degla",
       "caption": "Smart glasses for the deaf (PKM-KC)"
+    },
+    {
+      "image": "assets/img/uploads/1796893934039-img-6346.jpg",
+      "label": "merbabu",
+      "caption": "pov"
     }
   ],
   "work": [
