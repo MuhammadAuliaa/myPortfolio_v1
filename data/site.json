@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "Muhammad Aulia",
-    "initials": "MA",
+    "initials": "MAAA",
     "avatar": "assets/img/me/MuhammadAulia.jpg",
     "headline": "Turning raw data into decisions you can trust.",
     "intro": "I'm Muhammad Aulia, a data engineer and data analyst in Jakarta. I build ETL pipelines and dashboards at scale, and explore machine learning and computer vision.",
@@ -310,6 +310,10 @@
     {
       "id": "cv",
       "label": "Computer Vision"
+    },
+    {
+      "id": "cb",
+      "label": "coba"
     }
   ],
   "projects": [
