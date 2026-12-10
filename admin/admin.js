@@ -113,7 +113,7 @@
             { key: "title", label: "Title", wide: true },
             { key: "slug", label: "URL slug", help: "Articles link to post.html?p=<slug>. Leave empty to generate it from the title." },
             { key: "date", label: "Date", type: "date" },
-            { key: "image", label: "Cover image / video thumbnail", type: "image", wide: true, help: "Shown on featured cards on the Writing page." },
+            { key: "image", label: "Cover image / video thumbnail", type: "image", wide: true, help: "YouTube video URLs auto-fill this thumbnail; you can replace it with a custom image." },
             { key: "summary", label: "Summary", type: "textarea", wide: true, help: "Shown in the lists." },
             { key: "body", label: "Article body", type: "textarea", rows: 18, mono: true, wide: true,
               help: "Leave empty for videos. Markdown: ## heading, **bold**, *italic*, [link](url), - list, 1. list, > quote, ``` code ```, ![alt](image-url \"caption\")." },
@@ -263,6 +263,26 @@
     try { name = decodeURIComponent(name); } catch (e) {}
     return name.replace(/^\d{10,}-/, "");
   }
+  function youtubeThumbnail(url) {
+    try {
+      var parsed = new URL(String(url || "").trim());
+      var host = parsed.hostname.toLowerCase().replace(/^(www\.|m\.)/, "");
+      var id = "";
+      if (host === "youtu.be") id = parsed.pathname.split("/")[1] || "";
+      else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+        var path = parsed.pathname.replace(/\/+$/, "");
+        if (path === "/watch") id = parsed.searchParams.get("v") || "";
+        else {
+          var match = path.match(/^\/(?:embed|shorts|live)\/([a-z0-9_-]+)/i);
+          if (match) id = match[1];
+        }
+      }
+      return /^[a-z0-9_-]{11}$/i.test(id) ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : "";
+    } catch (e) { return ""; }
+  }
+  function isYoutubeThumbnail(url) {
+    return /^https?:\/\/(?:i|img)\.ytimg\.com\/vi\/[a-z0-9_-]{11}\/(?:hqdefault|maxresdefault|sddefault)\.jpg(?:[?#].*)?$/i.test(String(url || ""));
+  }
 
   function imageField(obj, f, onChange, wrap) {
     var thumb = el("img", { class: "thumb", alt: "" });
@@ -297,6 +317,12 @@
     });
     wrap.appendChild(el("div", { class: "image-row" }, [thumb, text, up, file]));
     sync();
+    wrap.setImageValue = function (value) {
+      if (obj[f.key] === value) return;
+      obj[f.key] = value;
+      text.value = value || "";
+      sync(); onChange();
+    };
     if (f.help) wrap.appendChild(el("span", { class: "help", text: f.help }));
     return wrap;
   }
@@ -421,7 +447,27 @@
   /* ------------------------------ blocks ----------------------------- */
   function renderFields(container, obj, fields, cols, onChange) {
     var grid = el("div", { class: "fields" + (cols ? " cols" : "") });
-    fields.forEach(function (f) { grid.appendChild(fieldEl(obj, f, onChange)); });
+    var rendered = {};
+    fields.forEach(function (f) {
+      rendered[f.key] = fieldEl(obj, f, onChange);
+      grid.appendChild(rendered[f.key]);
+    });
+    if (rendered.url && rendered.image && rendered.image.setImageValue && rendered.type) {
+      var urlInput = rendered.url.querySelector("input");
+      var typeInput = rendered.type.querySelector("select");
+      if (urlInput && typeInput) {
+        function syncYoutubeThumbnail() {
+          if (obj.type !== "video") return;
+          var thumbnail = youtubeThumbnail(urlInput.value);
+          var autoThumbnail = isYoutubeThumbnail(obj.image);
+          if (thumbnail && (!obj.image || autoThumbnail)) rendered.image.setImageValue(thumbnail);
+          else if (!thumbnail && autoThumbnail) rendered.image.setImageValue("");
+        }
+        urlInput.addEventListener("input", syncYoutubeThumbnail);
+        typeInput.addEventListener("change", syncYoutubeThumbnail);
+        syncYoutubeThumbnail();
+      }
+    }
     container.appendChild(grid);
   }
 
