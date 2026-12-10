@@ -92,17 +92,17 @@
       "duration": "",
       "logo": "NWT",
       "bullets": [
-        "ETL (Airflow): Built and scheduled ETL pipelines using Apache Airflow to extract data from SQL and NoSQL",
+        "**ETL (Airflow)**: Built and scheduled ETL pipelines using Apache Airflow to extract data from SQL and NoSQL",
         "sources, apply similarity matching using FAISS and ML models, and load into Oracle Database.",
-        "Data Pipeline: Built and scheduled pipeline using AWS Glue Notebook to transform and load data from S3",
+        "**Data Pipeline**: Built and scheduled pipeline using AWS Glue Notebook to transform and load data from S3",
         "bucket into PostgreSQL.",
-        "Minio (Non-tabular Data Migration): Migrated large-scale non-tabular files from local servers to MinIO object",
+        "**Minio (Non-tabular Data Migration)**: Migrated large-scale non-tabular files from local servers to MinIO object",
         "storage using custom Python scripts for efficient data access and storage.",
-        "Monitoring Fabric: Implemented monitoring systems to ensure data quality, track pipeline performance, and",
+        "**Monitoring Fabric**: Implemented monitoring systems to ensure data quality, track pipeline performance, and",
         "detect anomalies across distributed data sources.",
-        "Crawling Enginee Apify: Developed and maintained crawlers using Apify to collect public data from multiple",
+        "**Crawling Enginee Apify**: Developed and maintained crawlers using Apify to collect public data from multiple",
         "social media platforms for analysis and enrichment.",
-        "Elasticsearch: Loaded logs and summary tracking data into Elasticsearch for real-time search, monitoring, and",
+        "**Elasticsearch**: Loaded logs and summary tracking data into Elasticsearch for real-time search, monitoring, and",
         "analytics."
       ],
       "logoImage": "assets/img/uploads/1796896936796-nawatech-logo.jpeg"
