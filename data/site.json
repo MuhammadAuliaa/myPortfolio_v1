@@ -227,7 +227,17 @@
         "Pentaho",
         "Airflow",
         "AWS",
-        "Web crawling & scraping"
+        "Web crawling & scraping",
+        "Mapbox"
+      ]
+    },
+    {
+      "group": "Database",
+      "items": [
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Elasticsearch"
       ]
     },
     {
@@ -252,15 +262,6 @@
         "RapidMiner",
         "ChatGPT",
         "Gemini"
-      ]
-    },
-    {
-      "group": "Database",
-      "items": [
-        "MySQL",
-        "PostgreSQL",
-        "MongoDB",
-        "Elasticsearch"
       ]
     }
   ],
