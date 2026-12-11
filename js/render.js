@@ -191,7 +191,9 @@
         var title = url
           ? '<a href="' + esc(url) + '"' + (video ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + esc(a.title) + "</a>"
           : esc(a.title);
-        return '<article class="entry' + (video ? " video-entry" : "") + '"><time datetime="' + esc(a.date) + '">' + esc(fmtDate(a.date)) + "</time>" +
+        return '<article class="entry' + (video ? " video-entry" : "") + '">' +
+          (video && a.image ? '<div class="entry-thumb"><img src="' + esc(safeUrl(a.image)) + '" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>' : "") +
+          '<time datetime="' + esc(a.date) + '">' + esc(fmtDate(a.date)) + "</time>" +
           (video ? '<span class="meta">Video</span>' : "") +
           "<h3>" + title + "</h3>" +
           (a.summary ? "<p>" + esc(a.summary) + "</p>" : "") + contentView(a) + "</article>";
@@ -305,7 +307,10 @@
       set("#filters", '<button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>' +
         cats.map(function (c) { return '<button class="filter" type="button" data-filter="' + esc(c.id) + '" aria-pressed="false">' + esc(c.label) + "</button>"; }).join(""));
       set("#projects-grid", arr(d.projects).map(function (x) {
-        return '<article class="proj fade" data-category="' + esc(x.category) + '"><div class="proj-icon" aria-hidden="true">' + esc(x.icon) + "</div>" +
+        var iconImage = x.iconImage
+          ? '<img src="' + esc(safeUrl(x.iconImage)) + '" alt="" onload="this.previousElementSibling.hidden=true" onerror="this.remove()">'
+          : "";
+        return '<article class="proj fade" data-category="' + esc(x.category) + '"><div class="proj-icon" aria-hidden="true"><span>' + esc(x.icon) + "</span>" + iconImage + "</div>" +
           '<h2><a href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener">' + esc(x.title) + "</a></h2>" +
           "<p>" + esc(x.summary) + '</p><p class="site">' + LINK_ICON + esc(host(x.url)) + "</p></article>";
       }).join(""));

@@ -130,12 +130,13 @@
             { key: "id", label: "ID", help: "Short code, e.g. ml. Projects reference this." },
             { key: "label", label: "Label" }
           ] },
-        { kind: "list", title: "Projects", path: ["projects"], cols: true, blank: { title: "", category: "", icon: "", url: "", summary: "" },
+        { kind: "list", title: "Projects", path: ["projects"], cols: true, blank: { title: "", category: "", icon: "", iconImage: "", url: "", summary: "" },
           itemTitle: function (p) { return p.title || "New project"; }, itemSub: function (p) { return p.category; },
           fields: [
             { key: "title", label: "Title", wide: true },
             { key: "category", label: "Category", type: "select", options: function (d) { return (d.categories || []).map(function (c) { return [c.id, c.label]; }); } },
             { key: "icon", label: "Icon text", help: "2–3 letters in the circle, e.g. CNN." },
+            { key: "iconImage", label: "Icon image", type: "image", help: "Optional image shown instead of the icon text." },
             { key: "url", label: "Link", type: "url", wide: true },
             { key: "summary", label: "Summary", type: "textarea", wide: true }
           ] }
