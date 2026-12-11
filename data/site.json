@@ -253,6 +253,15 @@
         "ChatGPT",
         "Gemini"
       ]
+    },
+    {
+      "group": "Database",
+      "items": [
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Elasticsearch"
+      ]
     }
   ],
   "articles": [
