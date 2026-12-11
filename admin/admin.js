@@ -6,7 +6,7 @@
   var CFG_KEY = "siteAdminGithub";
   var UPLOAD_DIR = "assets/img/uploads";
 
-  var SOCIAL_TYPES = [["youtube", "YouTube"], ["instagram", "Instagram"], ["linkedin", "LinkedIn"], ["github", "GitHub"], ["x", "X (Twitter)"], ["website", "Website"]];
+  var SOCIAL_TYPES = [["youtube", "YouTube"], ["instagram", "Instagram"], ["tiktok", "TikTok"], ["linkedin", "LinkedIn"], ["github", "GitHub"], ["x", "X (Twitter)"], ["website", "Website"]];
 
   /* ------------------------------------------------------------------ *
    * Content schema. Each section has blocks; a block edits either an    *
@@ -21,7 +21,7 @@
           { key: "initials", label: "Initials", help: "Shown when the avatar image is missing." },
           { key: "avatar", label: "Avatar image", type: "image", cropAspect: 1, wide: true },
           { key: "headline", label: "Home headline", wide: true },
-          { key: "intro", label: "Home intro", type: "textarea", wide: true },
+          { key: "intro", label: "Home intro", type: "textarea", wide: true, help: "Add clickable links with Markdown: [Nawatech](https://example.com). Links appear underlined on the home page." },
           { key: "location", label: "Location" },
           { key: "email", label: "Email", type: "email" }
         ] },
