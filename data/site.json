@@ -221,20 +221,24 @@
     {
       "group": "Data engineering",
       "items": [
-        "SQL",
-        "PostgreSQL",
-        "DBeaver",
-        "Pentaho",
-        "Airflow",
+        "Apache Spark",
+        "Apache Airflow",
         "AWS",
+        "Microsoft Fabric",
+        "SSIS",
         "Web crawling & scraping",
-        "Mapbox"
+        "Grafana",
+        "Mapbox",
+        "Docker",
+        "Bitbucket",
+        "Gitlab"
       ]
     },
     {
       "group": "Database",
       "items": [
         "MySQL",
+        "SQL Server",
         "PostgreSQL",
         "MongoDB",
         "Elasticsearch"
@@ -258,10 +262,7 @@
         "TensorFlow",
         "Keras",
         "PyTorch",
-        "Scikit-Learn",
-        "RapidMiner",
-        "ChatGPT",
-        "Gemini"
+        "Scikit-Learn"
       ]
     }
   ],
