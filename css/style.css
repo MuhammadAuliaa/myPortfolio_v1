@@ -214,6 +214,8 @@ a.avatar:hover { transform: scale(1.05); }
 /* Entries (like blog posts) */
 .entries { display: grid; gap: 4rem; padding-top: 2rem; }
 .entry[hidden] { display: none; }
+.entry { position: relative; margin: -1rem; padding: 1rem; border-radius: 0.75rem; transition: background-color 150ms, transform 150ms; }
+.entry:hover, .entry:focus-within { background: var(--muted); transform: translateX(4px); }
 .entry time, .entry .meta { display: block; font-size: 0.875rem; line-height: 1.5rem; color: var(--muted-foreground); }
 .entry h3 { margin-top: 0.75rem; font-size: 1rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.025em; }
 .entry h3 a { position: relative; }
@@ -225,7 +227,7 @@ a.avatar:hover { transform: scale(1.05); }
 }
 .entry .view svg { width: 1rem; height: 1rem; transition: transform 150ms; }
 .entry:hover .view svg { transform: translateX(2px); }
-.entry:hover h3 a { text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.entry:hover h3 a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 2px; }
 
 .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 .filter {

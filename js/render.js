@@ -186,10 +186,15 @@
           '</span><span class="photo-caption">' + esc(p.caption) + "</span></span></span></button>";
       }).join(""));
 
-      set("#latest", arr(d.articles).filter(function (a) { return !isVideo(a); }).slice().sort(byDateDesc).slice(0, 3).map(function (a) {
-        return '<article class="entry"><time datetime="' + esc(a.date) + '">' + esc(fmtDate(a.date)) + "</time>" +
-          '<h3><a href="' + esc(postUrl(a)) + '">' + esc(a.title) + "</a></h3>" +
-          "<p>" + esc(a.summary) + "</p>" + viewPost("View post", postUrl(a)) + "</article>";
+      set("#latest", arr(d.articles).slice().sort(byDateDesc).slice(0, 3).map(function (a) {
+        var video = isVideo(a), url = video ? contentUrl(a) : postUrl(a);
+        var title = url
+          ? '<a href="' + esc(url) + '"' + (video ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + esc(a.title) + "</a>"
+          : esc(a.title);
+        return '<article class="entry' + (video ? " video-entry" : "") + '"><time datetime="' + esc(a.date) + '">' + esc(fmtDate(a.date)) + "</time>" +
+          (video ? '<span class="meta">Video</span>' : "") +
+          "<h3>" + title + "</h3>" +
+          (a.summary ? "<p>" + esc(a.summary) + "</p>" : "") + contentView(a) + "</article>";
       }).join(""));
 
       var form = $("#contact-form");

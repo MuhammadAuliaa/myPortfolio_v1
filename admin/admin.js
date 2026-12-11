@@ -104,7 +104,7 @@
       ]
     },
     {
-      id: "articles", title: "Writing", lead: "Articles and videos. The 3 newest articles show on the home page; the 3 newest writing items are featured on the Writing page.",
+      id: "articles", title: "Writing", lead: "Articles and videos. The 3 newest items appear in Latest on the home page; the 3 newest writing items are featured on the Writing page.",
       blocks: [
         { kind: "list", path: ["articles"], cols: true, blank: { type: "article", title: "", slug: "", date: "", url: "", summary: "", image: "", body: "" },
           itemTitle: function (a) { return a.title || (a.type === "video" ? "New video" : "New article"); }, itemSub: function (a) { return a.date; },
